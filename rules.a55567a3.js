@@ -207,11 +207,11 @@
       });
     }
   }
-})({"04heI":[function(require,module,exports,__globalThis) {
+})({"jvCJa":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 1234;
+var HMR_SERVER_PORT = 57683;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -1382,6 +1382,6 @@ function updateFlagAndLinksByUrl() {
     });
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["04heI","gZigM"], "gZigM", "parcelRequiree231", {}, "./", "/")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["jvCJa","gZigM"], "gZigM", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=rules.a55567a3.js.map

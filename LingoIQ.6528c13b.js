@@ -207,11 +207,11 @@
       });
     }
   }
-})({"6DHTQ":[function(require,module,exports,__globalThis) {
+})({"d8mhI":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 1234;
+var HMR_SERVER_PORT = 57683;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -820,6 +820,6 @@ if (iconMenu) {
     selectedOption5.addEventListener("click", closeMenu);
 }
 
-},{"buffer":"bCaf4","./auth.js":"aTIl8","./i18n.js":"lQCzu","./firebase.js":"8uCPj","firebase/auth":"4ZBbi"}]},["6DHTQ","6kb64"], "6kb64", "parcelRequiree231", {})
+},{"buffer":"bCaf4","./auth.js":"aTIl8","./i18n.js":"lQCzu","./firebase.js":"8uCPj","firebase/auth":"4ZBbi"}]},["d8mhI","6kb64"], "6kb64", "parcelRequiree231", {})
 
 //# sourceMappingURL=LingoIQ.6528c13b.js.map

@@ -207,11 +207,11 @@
       });
     }
   }
-})({"lu94s":[function(require,module,exports,__globalThis) {
+})({"kp0OK":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 1234;
+var HMR_SERVER_PORT = 57683;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -1104,6 +1104,6 @@ async function loadHeaderUserData(user) {
 },{"./firebase.js":"8uCPj","./auth.js":"aTIl8","firebase/firestore":"3RBs1","url:../img/avatars/raccoon-1.jpeg":"fhGo5","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"fhGo5":[function(require,module,exports,__globalThis) {
 module.exports = module.bundle.resolve("raccoon-1.61f92196.jpeg") + "?" + Date.now();
 
-},{}]},["lu94s","8WFLb"], "8WFLb", "parcelRequiree231", {}, "./", "/")
+},{}]},["kp0OK","8WFLb"], "8WFLb", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=languagepage.666d0e7e.js.map

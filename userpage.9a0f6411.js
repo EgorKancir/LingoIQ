@@ -207,11 +207,11 @@
       });
     }
   }
-})({"aNdOE":[function(require,module,exports,__globalThis) {
+})({"gwFM2":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 1234;
+var HMR_SERVER_PORT = 57683;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -1488,6 +1488,6 @@ function renderCalendarCards(items) {
     });
 }
 
-},{"./firebase.js":"8uCPj","firebase/firestore":"3RBs1","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["aNdOE","1noC9"], "1noC9", "parcelRequiree231", {}, "./", "/")
+},{"./firebase.js":"8uCPj","firebase/firestore":"3RBs1","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["gwFM2","1noC9"], "1noC9", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=userpage.9a0f6411.js.map

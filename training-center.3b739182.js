@@ -207,11 +207,11 @@
       });
     }
   }
-})({"d5VnF":[function(require,module,exports,__globalThis) {
+})({"8aOhh":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 1234;
+var HMR_SERVER_PORT = 57683;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -1360,6 +1360,6 @@ function updateFlagAndLinksByUrl() {
     });
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["d5VnF","i0kAS"], "i0kAS", "parcelRequiree231", {}, "./", "/")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["8aOhh","i0kAS"], "i0kAS", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=training-center.3b739182.js.map
