@@ -20,54 +20,64 @@
             <a class="logo__link" href="./index.html">
                 <img src="./src/img/lingoiq_logo.svg" alt="logo" class="logo__image">
             </a>
-            <nav class="home-navigation">
-                <ul class="home-navigation__list">
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#features-id" data-i18n="header.features">Features</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#how-it-works-id" data-i18n="header.howItWorks">How it
-                            works</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#vwa-id">ABA</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class="header__language">
-                <button type="button" class="header__language-button" id="language-toggle-btn">
-                    <img src="./src/img/language-icon.svg" alt="Language button">
-                </button>
-                <!-- POPUP -->
-                <div class="header-language-popup disable" id="language-popup">
-                    <ul class="header-language-popup__list">
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button header-language-popup__button--active"
-                                type="button" data-lang="en">
-                                English
-                            </button>
+            <div class="menu-icon">
+                <span class="menu-icon__line"></span>
+                <span class="menu-icon__line"></span>
+            </div>
+            <div class="menu-body">
+                <nav class="home-navigation">
+                    <ul class="home-navigation__list">
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#features-id"
+                                data-i18n="header.features">Features</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="de">
-                                Deutsch
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#how-it-works-id"
+                                data-i18n="header.howItWorks">How it
+                                works</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="uk">
-                                Українська
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#vwa-id">ABA</a>
                         </li>
                     </ul>
+                </nav>
+                <div class="header__language">
+                    <button type="button" class="header__language-button" id="language-toggle-btn">
+                        <img class="header__language-button-img" src="./src/img/language-icon.svg"
+                            alt="Language button">
+                    </button>
+                    <!-- POPUP -->
+                    <div class="header-language-popup disable" id="language-popup">
+                        <ul class="header-language-popup__list">
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button header-language-popup__button--active"
+                                    type="button" data-lang="en">
+                                    English
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="de">
+                                    Deutsch
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="uk">
+                                    Українська
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- POPUP -->
                 </div>
-                <!-- POPUP -->
-            </div>
-            <div class="header__registration-block">
-                <button type="button" class="header__registration-signin" id="open-signin-btn"
-                    data-i18n="header.signIn">Sign in</button>
-                <button type="button" class="header__registration-start" id="open-signup-btn">
-                    <span data-i18n="header.startLearning">Start Learning</span>
-                    <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
-                </button>
+                <div class="header__registration-block">
+                    <button type="button" class="header__registration-signin" id="open-signin-btn"
+                        data-i18n="header.signIn" id="selected-option-4">Sign in</button>
+                    <button type="button" class="header__registration-start" id="open-signup-btn"
+                        id="selected-option-5">
+                        <span data-i18n="header.startLearning">Start Learning</span>
+                        <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
+                    </button>
+                </div>
             </div>
         </div>
         <!-- POPUP REGISTRATION / SIGNUP -->
@@ -78,7 +88,7 @@
             <div class="header-registration-popup__info-section">
                 <div class="header-registration-popup__text-group">
                     <h1 class="header-registration-popup__title" data-i18n="header.hello">Hello!</h1>
-                    <h2 class="header-registration-popup__subtitle" data-i18n="header.createYourAccount">Create your
+                    <h2 class="header-registration-popup__subtitle" data-i18n="header.craeteYourAccount">Create your
                         Account</h2>
                 </div>
 
@@ -89,7 +99,7 @@
                 </button>
 
                 <div class="header-registration-popup__divider">
-                    <span>or</span>
+                    <span data-i18n="header.or">or</span>
                 </div>
 
                 <form class="header-registration-popup__form" id="signup-form">
@@ -166,89 +176,91 @@
         </div>
     </header>
     <main class="main">
-        <section class="privacy container">
-            <div class="privacy__header">
-                <h1 class="privacy__title" data-i18n="privacy.title">LingoIQ Privacy Policy</h1>
-                <p class="privacy__date" data-i18n="privacy.date">Effective Date: October 24, 2026</p>
-            </div>
-
-            <div class="privacy__intro">
-                <p class="privacy__text" data-i18n="privacy.intro1">
-                    Welcome to <strong>LingoIQ</strong>! We take the privacy of your personal data very seriously and are committed to maintaining transparency regarding how we collect, use, and protect your information.
-                </p>
-                <p class="privacy__text" data-i18n="privacy.intro2">
-                    This Privacy Policy explains what data we collect when you visit our website or use our language-learning platform, as well as how we process that data.
-                </p>
-            </div>
-
-            <div class="privacy__content">
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec1Title">1. What Information Do We Collect?</h2>
-                    <p class="privacy__text" data-i18n="privacy.sec1Text">
-                        We only collect information that is necessary to ensure full platform functionality and to save your learning progress:
+        <div class="container">
+            <section class="privacy">
+                <div class="privacy__header">
+                    <h1 class="privacy__title" data-i18n="privacy.title">LingoIQ Privacy Policy</h1>
+                    <p class="privacy__date" data-i18n="privacy.date">Effective Date: October 24, 2026</p>
+                </div>
+    
+                <div class="privacy__intro">
+                    <p class="privacy__text" data-i18n="privacy.intro1">
+                        Welcome to <strong>LingoIQ</strong>! We take the privacy of your personal data very seriously and are committed to maintaining transparency regarding how we collect, use, and protect your information.
                     </p>
-                    <ul class="privacy__list">
-                        <li class="privacy__list-item">
-                            <strong data-i18n="privacy.sec1Item1Title">Account Data:</strong> <span data-i18n="privacy.sec1Item1Text">When you register or log in via Firebase Authentication, we receive your email address, username, and selected avatar.</span>
-                        </li>
-                        <li class="privacy__list-item">
-                            <strong data-i18n="privacy.sec1Item2Title">Learning & Progress Data:</strong> <span data-i18n="privacy.sec1Item2Text">We store information about the languages you are learning, your vocabulary (glossary), rules, training stages, learned word statistics, and review dates. All of this data is securely stored in a <strong>Firebase Firestore</strong> database.</span>
-                        </li>
-                        <li class="privacy__list-item">
-                            <strong data-i18n="privacy.sec1Item3Title">Technical Data & Cookies:</strong> <span data-i18n="privacy.sec1Item3Text">We may use local storage (<code>localStorage</code>) and sessions solely to maintain your authentication state and interface preferences (such as your current interface language or selected mode).</span>
-                        </li>
-                    </ul>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec2Title">2. How Do We Use Your Data?</h2>
-                    <p class="privacy__text" data-i18n="privacy.sec2Text">
-                        The collected information is used exclusively for the following purposes:
+                    <p class="privacy__text" data-i18n="privacy.intro2">
+                        This Privacy Policy explains what data we collect when you visit our website or use our language-learning platform, as well as how we process that data.
                     </p>
-                    <ul class="privacy__list">
-                        <li class="privacy__list-item" data-i18n="privacy.sec2Item1">Creating and managing your account within LingoIQ.</li>
-                        <li class="privacy__list-item" data-i18n="privacy.sec2Item2">Synchronizing and saving your personal progress, glossaries, and rules across different sessions.</li>
-                        <li class="privacy__list-item" data-i18n="privacy.sec2Item3">Providing technical support and enhancing user experience on the platform.</li>
-                    </ul>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec3Title">3. Data Protection and Security</h2>
-                    <ul class="privacy__list">
-                        <li class="privacy__list-item" data-i18n="privacy.sec3Item1">We use industry-leading security infrastructure solutions provided by <strong>Google Firebase</strong> to safeguard your data during transmission and storage.</li>
-                        <li class="privacy__list-item" data-i18n="privacy.sec3Item2">We <strong>do not sell, trade, or transfer</strong> your personal data to third parties.</li>
-                    </ul>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec4Title">4. Your Rights</h2>
-                    <p class="privacy__text" data-i18n="privacy.sec4Text">
-                        You have full control over your data:
-                    </p>
-                    <ul class="privacy__list">
-                        <li class="privacy__list-item" data-i18n="privacy.sec4Item1">You can update your profile details (username, avatar, native language) at any time in your account settings.</li>
-                        <li class="privacy__list-item" data-i18n="privacy.sec4Item2">You have the right to log out or request the complete deletion of your account along with all learning data.</li>
-                    </ul>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec5Title">5. Changes to This Privacy Policy</h2>
-                    <p class="privacy__text" data-i18n="privacy.sec5Text">
-                        We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.
-                    </p>
-                </article>
-
-                <article class="privacy__section privacy__section--contacts">
-                    <h2 class="privacy__section-title" data-i18n="privacy.sec6Title">6. Contact Us</h2>
-                    <p class="privacy__text" data-i18n="privacy.sec6Text">
-                        If you have any questions, suggestions, or requests regarding the processing of your personal data and privacy, please contact us at:
-                    </p>
-                    <a href="mailto:lingoiq.support@gmail.com" class="privacy__contact-link">
-                        📧 lingoiq.support@gmail.com
-                    </a>
-                </article>
-            </div>
-        </section>
+                </div>
+    
+                <div class="privacy__content">
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec1Title">1. What Information Do We Collect?</h2>
+                        <p class="privacy__text" data-i18n="privacy.sec1Text">
+                            We only collect information that is necessary to ensure full platform functionality and to save your learning progress:
+                        </p>
+                        <ul class="privacy__list">
+                            <li class="privacy__list-item">
+                                <strong data-i18n="privacy.sec1Item1Title">Account Data:</strong> <span data-i18n="privacy.sec1Item1Text">When you register or log in via Firebase Authentication, we receive your email address, username, and selected avatar.</span>
+                            </li>
+                            <li class="privacy__list-item">
+                                <strong data-i18n="privacy.sec1Item2Title">Learning & Progress Data:</strong> <span data-i18n="privacy.sec1Item2Text">We store information about the languages you are learning, your vocabulary (glossary), rules, training stages, learned word statistics, and review dates. All of this data is securely stored in a <strong>Firebase Firestore</strong> database.</span>
+                            </li>
+                            <li class="privacy__list-item">
+                                <strong data-i18n="privacy.sec1Item3Title">Technical Data & Cookies:</strong> <span data-i18n="privacy.sec1Item3Text">We may use local storage (<code>localStorage</code>) and sessions solely to maintain your authentication state and interface preferences (such as your current interface language or selected mode).</span>
+                            </li>
+                        </ul>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec2Title">2. How Do We Use Your Data?</h2>
+                        <p class="privacy__text" data-i18n="privacy.sec2Text">
+                            The collected information is used exclusively for the following purposes:
+                        </p>
+                        <ul class="privacy__list">
+                            <li class="privacy__list-item" data-i18n="privacy.sec2Item1">Creating and managing your account within LingoIQ.</li>
+                            <li class="privacy__list-item" data-i18n="privacy.sec2Item2">Synchronizing and saving your personal progress, glossaries, and rules across different sessions.</li>
+                            <li class="privacy__list-item" data-i18n="privacy.sec2Item3">Providing technical support and enhancing user experience on the platform.</li>
+                        </ul>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec3Title">3. Data Protection and Security</h2>
+                        <ul class="privacy__list">
+                            <li class="privacy__list-item" data-i18n="privacy.sec3Item1">We use industry-leading security infrastructure solutions provided by <strong>Google Firebase</strong> to safeguard your data during transmission and storage.</li>
+                            <li class="privacy__list-item" data-i18n="privacy.sec3Item2">We <strong>do not sell, trade, or transfer</strong> your personal data to third parties.</li>
+                        </ul>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec4Title">4. Your Rights</h2>
+                        <p class="privacy__text" data-i18n="privacy.sec4Text">
+                            You have full control over your data:
+                        </p>
+                        <ul class="privacy__list">
+                            <li class="privacy__list-item" data-i18n="privacy.sec4Item1">You can update your profile details (username, avatar, native language) at any time in your account settings.</li>
+                            <li class="privacy__list-item" data-i18n="privacy.sec4Item2">You have the right to log out or request the complete deletion of your account along with all learning data.</li>
+                        </ul>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec5Title">5. Changes to This Privacy Policy</h2>
+                        <p class="privacy__text" data-i18n="privacy.sec5Text">
+                            We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date.
+                        </p>
+                    </article>
+    
+                    <article class="privacy__section privacy__section--contacts">
+                        <h2 class="privacy__section-title" data-i18n="privacy.sec6Title">6. Contact Us</h2>
+                        <p class="privacy__text" data-i18n="privacy.sec6Text">
+                            If you have any questions, suggestions, or requests regarding the processing of your personal data and privacy, please contact us at:
+                        </p>
+                        <a href="mailto:lingoiq.support@gmail.com" class="privacy__contact-link">
+                            📧 lingoiq.support@gmail.com
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </div>
     </main>
     <footer class="footer container">
         <div class="footer__content">
@@ -266,7 +278,7 @@
                     <img src="./src/img/insta.svg" alt="Instagram" class="footer__social-media-icon">
                 </a>
             </div>
-            <div class="footer__politics-group" style="gap: 0; justify-content: space-between;">
+            <div class="footer__politics-group">
                 <p class="footer__copyrighting">© 2026 LingoIQ</p>
                 <ul class="footer__rules-list">
                     <li class="footer__rules-item">

@@ -20,54 +20,64 @@
             <a class="logo__link" href="./index.html">
                 <img src="./src/img/lingoiq_logo.svg" alt="logo" class="logo__image">
             </a>
-            <nav class="home-navigation">
-                <ul class="home-navigation__list">
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#features-id" data-i18n="header.features">Features</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#how-it-works-id" data-i18n="header.howItWorks">How it
-                            works</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="./index.html#vwa-id">ABA</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class="header__language">
-                <button type="button" class="header__language-button" id="language-toggle-btn">
-                    <img src="./src/img/language-icon.svg" alt="Language button">
-                </button>
-                <!-- POPUP -->
-                <div class="header-language-popup disable" id="language-popup">
-                    <ul class="header-language-popup__list">
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button header-language-popup__button--active"
-                                type="button" data-lang="en">
-                                English
-                            </button>
+            <div class="menu-icon">
+                <span class="menu-icon__line"></span>
+                <span class="menu-icon__line"></span>
+            </div>
+            <div class="menu-body">
+                <nav class="home-navigation">
+                    <ul class="home-navigation__list">
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#features-id"
+                                data-i18n="header.features">Features</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="de">
-                                Deutsch
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#how-it-works-id"
+                                data-i18n="header.howItWorks">How it
+                                works</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="uk">
-                                Українська
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="./index.html#vwa-id">ABA</a>
                         </li>
                     </ul>
+                </nav>
+                <div class="header__language">
+                    <button type="button" class="header__language-button" id="language-toggle-btn">
+                        <img class="header__language-button-img" src="./src/img/language-icon.svg"
+                            alt="Language button">
+                    </button>
+                    <!-- POPUP -->
+                    <div class="header-language-popup disable" id="language-popup">
+                        <ul class="header-language-popup__list">
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button header-language-popup__button--active"
+                                    type="button" data-lang="en">
+                                    English
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="de">
+                                    Deutsch
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="uk">
+                                    Українська
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- POPUP -->
                 </div>
-                <!-- POPUP -->
-            </div>
-            <div class="header__registration-block">
-                <button type="button" class="header__registration-signin" id="open-signin-btn"
-                    data-i18n="header.signIn">Sign in</button>
-                <button type="button" class="header__registration-start" id="open-signup-btn">
-                    <span data-i18n="header.startLearning">Start Learning</span>
-                    <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
-                </button>
+                <div class="header__registration-block">
+                    <button type="button" class="header__registration-signin" id="open-signin-btn"
+                        data-i18n="header.signIn" id="selected-option-4">Sign in</button>
+                    <button type="button" class="header__registration-start" id="open-signup-btn"
+                        id="selected-option-5">
+                        <span data-i18n="header.startLearning">Start Learning</span>
+                        <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
+                    </button>
+                </div>
             </div>
         </div>
         <!-- POPUP REGISTRATION / SIGNUP -->
@@ -78,7 +88,7 @@
             <div class="header-registration-popup__info-section">
                 <div class="header-registration-popup__text-group">
                     <h1 class="header-registration-popup__title" data-i18n="header.hello">Hello!</h1>
-                    <h2 class="header-registration-popup__subtitle" data-i18n="header.createYourAccount">Create your
+                    <h2 class="header-registration-popup__subtitle" data-i18n="header.craeteYourAccount">Create your
                         Account</h2>
                 </div>
 
@@ -89,7 +99,7 @@
                 </button>
 
                 <div class="header-registration-popup__divider">
-                    <span>or</span>
+                    <span data-i18n="header.or">or</span>
                 </div>
 
                 <form class="header-registration-popup__form" id="signup-form">
@@ -166,73 +176,75 @@
         </div>
     </header>
     <main class="main">
-        <section class="privacy container">
-            <div class="privacy__header">
-                <h1 class="privacy__title" data-i18n="terms.title">LingoIQ Terms of Service</h1>
-                <p class="privacy__date" data-i18n="terms.date">Effective Date: October 24, 2026</p>
-            </div>
-
-            <div class="privacy__intro">
-                <p class="privacy__text" data-i18n="terms.intro">
-                    Welcome to <strong>LingoIQ</strong>! By accessing or using our language-learning platform, you agree to comply with and be bound by the following Terms of Service. Please read them carefully.
-                </p>
-            </div>
-
-            <div class="privacy__content">
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec1Title">1. General Provisions</h2>
-                    <p class="privacy__text" data-i18n="terms.sec1Text">
-                        These Terms of Service govern your access to and use of the LingoIQ website and services. By using our site, you confirm that you are of legal age to enter into a binding agreement or have obtained consent from a parent or legal guardian.
+        <div class="container">
+            <section class="privacy">
+                <div class="privacy__header">
+                    <h1 class="privacy__title" data-i18n="terms.title">LingoIQ Terms of Service</h1>
+                    <p class="privacy__date" data-i18n="terms.date">Effective Date: October 24, 2026</p>
+                </div>
+    
+                <div class="privacy__intro">
+                    <p class="privacy__text" data-i18n="terms.intro">
+                        Welcome to <strong>LingoIQ</strong>! By accessing or using our language-learning platform, you agree to comply with and be bound by the following Terms of Service. Please read them carefully.
                     </p>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec2Title">2. User Accounts</h2>
-                    <ul class="privacy__list">
-                        <li class="privacy__list-item" data-i18n="terms.sec2Item1">
-                            To access platform features (training centers, glossaries, progress tracking), you must create an account.
-                        </li>
-                        <li class="privacy__list-item" data-i18n="terms.sec2Item2">
-                            You are fully responsible for maintaining the confidentiality of your account details and password.
-                        </li>
-                        <li class="privacy__list-item" data-i18n="terms.sec2Item3">
-                            We reserve the right to suspend or terminate accounts in the event of security violations or misuse intended to harm the platform.
-                        </li>
-                    </ul>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec3Title">3. Intellectual Property</h2>
-                    <p class="privacy__text" data-i18n="terms.sec3Text">
-                        All materials, design, logos, code, and interfaces on LingoIQ are the property of the platform developers. Copying, distributing, or using any site elements for commercial purposes without prior permission is strictly prohibited.
-                    </p>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec4Title">4. Limitation of Liability</h2>
-                    <p class="privacy__text" data-i18n="terms.sec4Text">
-                        The platform is provided on an "as is" and "as available" basis. While we strive to ensure uninterrupted operation and reliable data storage via Firebase, we do not guarantee a complete absence of technical errors or service disruptions.
-                    </p>
-                </article>
-
-                <article class="privacy__section">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec5Title">5. Changes to Terms</h2>
-                    <p class="privacy__text" data-i18n="terms.sec5Text">
-                        We may update these Terms of Service from time to time. Continued use of the website following any updates constitutes your acceptance of the revised terms.
-                    </p>
-                </article>
-
-                <article class="privacy__section privacy__section--contacts">
-                    <h2 class="privacy__section-title" data-i18n="terms.sec6Title">6. Contact Us</h2>
-                    <p class="privacy__text" data-i18n="terms.sec6Text">
-                        If you have any questions regarding these Terms of Service, please contact us at:
-                    </p>
-                    <a href="mailto:lingoiq.support@gmail.com" class="privacy__contact-link">
-                        📧 lingoiq.support@gmail.com
-                    </a>
-                </article>
-            </div>
-        </section>
+                </div>
+    
+                <div class="privacy__content">
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec1Title">1. General Provisions</h2>
+                        <p class="privacy__text" data-i18n="terms.sec1Text">
+                            These Terms of Service govern your access to and use of the LingoIQ website and services. By using our site, you confirm that you are of legal age to enter into a binding agreement or have obtained consent from a parent or legal guardian.
+                        </p>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec2Title">2. User Accounts</h2>
+                        <ul class="privacy__list">
+                            <li class="privacy__list-item" data-i18n="terms.sec2Item1">
+                                To access platform features (training centers, glossaries, progress tracking), you must create an account.
+                            </li>
+                            <li class="privacy__list-item" data-i18n="terms.sec2Item2">
+                                You are fully responsible for maintaining the confidentiality of your account details and password.
+                            </li>
+                            <li class="privacy__list-item" data-i18n="terms.sec2Item3">
+                                We reserve the right to suspend or terminate accounts in the event of security violations or misuse intended to harm the platform.
+                            </li>
+                        </ul>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec3Title">3. Intellectual Property</h2>
+                        <p class="privacy__text" data-i18n="terms.sec3Text">
+                            All materials, design, logos, code, and interfaces on LingoIQ are the property of the platform developers. Copying, distributing, or using any site elements for commercial purposes without prior permission is strictly prohibited.
+                        </p>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec4Title">4. Limitation of Liability</h2>
+                        <p class="privacy__text" data-i18n="terms.sec4Text">
+                            The platform is provided on an "as is" and "as available" basis. While we strive to ensure uninterrupted operation and reliable data storage via Firebase, we do not guarantee a complete absence of technical errors or service disruptions.
+                        </p>
+                    </article>
+    
+                    <article class="privacy__section">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec5Title">5. Changes to Terms</h2>
+                        <p class="privacy__text" data-i18n="terms.sec5Text">
+                            We may update these Terms of Service from time to time. Continued use of the website following any updates constitutes your acceptance of the revised terms.
+                        </p>
+                    </article>
+    
+                    <article class="privacy__section privacy__section--contacts">
+                        <h2 class="privacy__section-title" data-i18n="terms.sec6Title">6. Contact Us</h2>
+                        <p class="privacy__text" data-i18n="terms.sec6Text">
+                            If you have any questions regarding these Terms of Service, please contact us at:
+                        </p>
+                        <a href="mailto:lingoiq.support@gmail.com" class="privacy__contact-link">
+                            📧 lingoiq.support@gmail.com
+                        </a>
+                    </article>
+                </div>
+            </section>
+        </div>
     </main>
     <footer class="footer container">
         <div class="footer__content">
@@ -250,7 +262,7 @@
                     <img src="./src/img/insta.svg" alt="Instagram" class="footer__social-media-icon">
                 </a>
             </div>
-            <div class="footer__politics-group" style="gap: 0; justify-content: space-between;">
+            <div class="footer__politics-group">
                 <p class="footer__copyrighting">© 2026 LingoIQ</p>
                 <ul class="footer__rules-list">
                     <li class="footer__rules-item">

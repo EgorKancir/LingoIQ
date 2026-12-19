@@ -167,3 +167,11 @@
 .web-navigation__page-link:hover {
     transform: scale(1.04);
 }
+
+/* -----------------------------------------------------------------------------RESPONSIVE---------------------------------------------------------- */
+
+@media (max-width: 1231px) {}
+
+@media (max-width: 991px) {}
+
+@media (max-width: 751px) {}
