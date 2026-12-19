@@ -21,53 +21,61 @@
             <a class="logo__link" href="./index.html">
                 <img src="./src/img/lingoiq_logo.svg" alt="logo" class="logo__image">
             </a>
-            <nav class="home-navigation">
-                <ul class="home-navigation__list">
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="#features-id" data-i18n="header.features">Features</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="#how-it-works-id" data-i18n="header.howItWorks">How it works</a>
-                    </li>
-                    <li class="home-navigation__item">
-                        <a class="home-navigation__link" href="#vwa-id">ABA</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class="header__language">
-                <button type="button" class="header__language-button" id="language-toggle-btn">
-                    <img src="./src/img/language-icon.svg" alt="Language button">
-                </button>
-                <!-- POPUP -->
-                <div class="header-language-popup disable" id="language-popup">
-                    <ul class="header-language-popup__list">
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button header-language-popup__button--active"
-                                type="button" data-lang="en">
-                                English
-                            </button>
+            <div class="menu-icon">
+                <span class="menu-icon__line"></span>
+                <span class="menu-icon__line"></span>
+            </div>
+            <div class="menu-body">
+                <nav class="home-navigation">
+                    <ul class="home-navigation__list">
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="#features-id"
+                                data-i18n="header.features" id="selected-option-1">Features</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="de">
-                                Deutsch
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="#how-it-works-id" data-i18n="header.howItWorks" id="selected-option-2">How
+                                it works</a>
                         </li>
-                        <li class="header-language-popup__item">
-                            <button class="header-language-popup__button" type="button" data-lang="uk">
-                                Українська
-                            </button>
+                        <li class="home-navigation__item">
+                            <a class="home-navigation__link" href="#vwa-id" id="selected-option-3">ABA</a>
                         </li>
                     </ul>
+                </nav>
+                <div class="header__language">
+                    <button type="button" class="header__language-button" id="language-toggle-btn">
+                        <img class="header__language-button-img" src="./src/img/language-icon.svg" alt="Language button">
+                    </button>
+                    <!-- POPUP -->
+                    <div class="header-language-popup disable" id="language-popup">
+                        <ul class="header-language-popup__list">
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button header-language-popup__button--active"
+                                    type="button" data-lang="en">
+                                    English
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="de">
+                                    Deutsch
+                                </button>
+                            </li>
+                            <li class="header-language-popup__item">
+                                <button class="header-language-popup__button" type="button" data-lang="uk">
+                                    Українська
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    <!-- POPUP -->
                 </div>
-                <!-- POPUP -->
-            </div>
-            <div class="header__registration-block">
-                <button type="button" class="header__registration-signin" id="open-signin-btn"
-                    data-i18n="header.signIn">Sign in</button>
-                <button type="button" class="header__registration-start" id="open-signup-btn">
-                    <span data-i18n="header.startLearning">Start Learning</span>
-                    <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
-                </button>
+                <div class="header__registration-block">
+                    <button type="button" class="header__registration-signin" id="open-signin-btn"
+                        data-i18n="header.signIn" id="selected-option-4">Sign in</button>
+                    <button type="button" class="header__registration-start" id="open-signup-btn" id="selected-option-5">
+                        <span data-i18n="header.startLearning">Start Learning</span>
+                        <img src="./src/img/play.svg" alt="icon" class="header__registration-start-icon">
+                    </button>
+                </div>
             </div>
         </div>
         <!-- POPUP REGISTRATION / SIGNUP -->
@@ -78,7 +86,8 @@
             <div class="header-registration-popup__info-section">
                 <div class="header-registration-popup__text-group">
                     <h1 class="header-registration-popup__title" data-i18n="header.hello">Hello!</h1>
-                    <h2 class="header-registration-popup__subtitle" data-i18n="header.craeteYourAccount">Create your Account</h2>
+                    <h2 class="header-registration-popup__subtitle" data-i18n="header.craeteYourAccount">Create your
+                        Account</h2>
                 </div>
 
                 <!-- Кнопка Google Входу -->
@@ -278,37 +287,40 @@
             </div>
         </div>
     </main>
-    <footer class="footer">
-        <a href="#" class="footer-panel__logo-link">
-            <img src="./src/img/lingoiq_logo-footer.svg" alt="logo" class="footer-panel__logo-img">
-        </a>
-        <div class="footer__social-media">
-            <a href="#" class="footer__social-media-link">
-                <img src="./src/img/youtube.svg" alt="Youtube" class="footer__social-media-icon">
+    <footer class="footer container">
+        <div class="footer__content">
+            <a href="#" class="footer-panel__logo-link">
+                <img src="./src/img/lingoiq_logo-footer.svg" alt="logo" class="footer-panel__logo-img">
             </a>
-            <a href="#" class="footer__social-media-link">
-                <img src="./src/img/github.svg" alt="GitHub" class="footer__social-media-icon">
-            </a>
-            <a href="#" class="footer__social-media-link">
-                <img src="./src/img/insta.svg" alt="Instagram" class="footer__social-media-icon">
-            </a>
-        </div>
-        <div class="footer__politics-group" style="gap: 0; justify-content: space-between;">
-            <p class="footer__copyrighting">© 2026 LingoIQ</p>
-            <ul class="footer__rules-list">
-                <li class="footer__rules-item">
-                    <a href="./privacy.html" class="footer__rules-link" data-i18n="footer.privacy">Privacy</a>
-                </li>
-                <li class="footer__rules-item">
-                    <a href="./terms.html" class="footer__rules-link" data-i18n="footer.terms">Terms</a>
-                </li>
-                <li class="footer__rules-item">
-                    <a href="./cookies.html" class="footer__rules-link" data-i18n="footer.cookies">Cookies</a>
-                </li>
-            </ul>
+            <div class="footer__social-media">
+                <a href="#" class="footer__social-media-link">
+                    <img src="./src/img/youtube.svg" alt="Youtube" class="footer__social-media-icon">
+                </a>
+                <a href="#" class="footer__social-media-link">
+                    <img src="./src/img/github.svg" alt="GitHub" class="footer__social-media-icon">
+                </a>
+                <a href="#" class="footer__social-media-link">
+                    <img src="./src/img/insta.svg" alt="Instagram" class="footer__social-media-icon">
+                </a>
+            </div>
+            <div class="footer__politics-group">
+                <p class="footer__copyrighting">© 2026 LingoIQ</p>
+                <ul class="footer__rules-list">
+                    <li class="footer__rules-item">
+                        <a href="./privacy.html" class="footer__rules-link" data-i18n="footer.privacy">Privacy</a>
+                    </li>
+                    <li class="footer__rules-item">
+                        <a href="./terms.html" class="footer__rules-link" data-i18n="footer.terms">Terms</a>
+                    </li>
+                    <li class="footer__rules-item">
+                        <a href="./cookies.html" class="footer__rules-link" data-i18n="footer.cookies">Cookies</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </footer>
 
     <script type="module" src="./src/js/index.js"></script>
 </body>
+
 </html>

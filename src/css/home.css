@@ -1,4 +1,3 @@
-
 /* ----------------------------------------HERO--------------------------------------------| */
 .hero {
     width: 100%;
@@ -55,8 +54,8 @@
     justify-content: center;
     align-items: center;
     background: linear-gradient(rgba(0, 1, 5, 0.8) 0%, rgba(0, 18, 196, 0.9) 60%, rgba(48, 177, 236, 1) 100%);
-    gap: 5px;
-    padding: 10px;
+    gap: 10px;
+    padding: 10px 15px;
 }
 
 .hero__start-button:hover {
@@ -77,6 +76,19 @@
     margin-right: 50px;
 }
 
+/* ----------------------------------------QUOTE--------------------------------------------| */
+
+.quote {
+    width: 75%;
+    font-family: "Audiowide", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 75px;
+    line-height: normal;
+    letter-spacing: 0px;
+    text-align: center;
+}
+
 /* ----------------------------------------FEATURES--------------------------------------------| */
 
 .features {
@@ -85,7 +97,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
 }
 
 .features__title {
@@ -139,7 +151,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     position: relative;
 }
 
@@ -195,12 +207,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 14px;
+    gap: 40px;
 }
 
 .how-it-works__block {
-    width: 190px;
-    height: 146px;
+    width: fit-content;
+    height: fit-content;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -239,7 +251,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
 }
 
 .vwa__title {
@@ -313,4 +325,256 @@
     line-height: normal;
     letter-spacing: 0px;
     text-align: left;
+}
+
+/* -----------------------------------------------------------------------------RESPONSIVE---------------------------------------------------------- */
+
+@media (max-width: 1231px) {
+
+    /* ----------------------------------------HERO--------------------------------------------| */
+
+    .hero__image {
+        width: 400px;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    /* ----------------------------------------QUOTE--------------------------------------------| */
+
+    .quote {
+        font-size: 60px;
+    }
+
+    /* ----------------------------------------FEATURES--------------------------------------------| */
+
+    .features__item-box {
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    /* ----------------------------------------HOW-IT-WORKS--------------------------------------------| */
+
+
+    .how-it-works__mascot {
+        display: none;
+    }
+}
+
+@media (max-width: 991px) {
+
+    /* ----------------------------------------HERO--------------------------------------------| */
+    .hero {
+        height: fit-content;
+        gap: 30px;
+        flex-wrap: wrap-reverse;
+        justify-content: center;
+        padding: 30px 0;
+    }
+
+    .hero__info {
+        margin-left: 0;
+    }
+
+    .hero__title {
+        font-size: 35px;
+    }
+
+    .hero__start-button {
+        font-size: 20px;
+    }
+
+    .hero__start-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .hero__image {
+        width: 500px;
+        rotate: 0grad;
+        margin-right: 0;
+    }
+
+    /* ----------------------------------------QUOTE--------------------------------------------| */
+
+    .quote {
+        font-size: 50px;
+    }
+
+    /* ----------------------------------------FEATURES--------------------------------------------| */
+
+
+    .features__title {
+        font-size: 35px;
+    }
+
+    /* ----------------------------------------HOW-IT-WORKS--------------------------------------------| */
+
+
+    .how-it-works__title {
+        font-size: 35px;
+    }
+
+    .how-it-works__content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: row;
+        gap: 100px;
+        padding: 20px;
+    }
+
+    .how-it-works__number-group {
+        flex-direction: column;
+    }
+
+    .how-it-works__line {
+        width: 122px;
+        height: 122px;
+        rotate: 100grad;
+    }
+
+    .how-it-works__blocks-group {
+        flex-direction: column;
+        gap: 50px;
+        margin-right: 20px;
+    }
+
+    .how-it-works__block {
+        width: fit-content;
+        height: fit-content;
+        flex-direction: column-reverse;
+        gap: 30px;
+    }
+
+    .how-it-works__block-title {
+        font-size: 35px;
+    }
+
+    .how-it-works__block-img {
+        width: 50px;
+        height: 50px;
+    }
+
+    .how-it-works__mascot {
+        display: block;
+        top: 507px;
+        left: -60px;
+    }
+
+    /* ----------------------------------------VWA--------------------------------------------| */
+
+
+    .vwa__title {
+        font-size: 35px;
+    }
+
+    .vwa__pharagrph {
+        width: 315px;
+    }
+
+}
+
+@media (max-width: 751px) {
+
+    /* ----------------------------------------HERO--------------------------------------------| */
+    .hero__title {
+        width: 75%;
+        font-size: 25px;
+    }
+
+    .hero__untertitle {
+        width: 70%;
+        font-size: 14px;
+    }
+
+    .hero__image {
+        width: 80%;
+        height: 180px;
+    }
+
+    /* ----------------------------------------QUOTE--------------------------------------------| */
+
+    .quote {
+        font-size: 30px;
+    }
+
+    /* ----------------------------------------FEATURES--------------------------------------------| */
+
+
+    .features__title {
+        font-size: 25px;
+    }
+
+    .features__item {
+        width: fit-content;
+        height: fit-content;
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    /* ----------------------------------------HOW-IT-WORKS--------------------------------------------| */
+
+
+    .how-it-works__title {
+        font-size: 25px;
+    }
+
+    .how-it-works__content {
+        gap: 6px;
+    }
+
+    .how-it-works__blocks-group {
+        gap: 100px;
+        margin-right: 0;
+    }
+
+    .how-it-works__block-title {
+        font-size: 25px;
+    }
+
+    .how-it-works__mascot {
+        display: none;
+    }
+
+    /* ----------------------------------------VWA--------------------------------------------| */
+
+    .vwa {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .vwa__title {
+        font-size: 25px;
+    }
+
+    .vwa__content {
+        flex-direction: column;
+        gap: 30px;
+
+    }
+
+    .vwa__author-group {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .vwa__author-img {
+        width: 90%;
+        height: 300px;
+        object-fit: cover;
+    }
+
+    .vwa__pharagrph {
+        width: 90%;
+        text-align: center;
+    }
 }

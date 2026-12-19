@@ -28,7 +28,8 @@
         "search-native-lang": "Muttersprache suchen...",
         "choose-your-avatar": "Wähle deinen Avatar",
         "save": "Speichern",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "welcomeBack": "Willkommen zurück"
     },
     "progress": {
         "progress": "Fortschritt",
