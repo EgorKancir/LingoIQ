@@ -48,8 +48,8 @@
   border-radius: 20px;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  padding: 10px;
+  gap: 10px;
+  padding: 10px 15px;
   font-family: Inter, sans-serif;
   font-size: 14px;
   font-weight: 800;
@@ -75,11 +75,22 @@
   rotate: 395grad;
 }
 
+.quote {
+  letter-spacing: 0;
+  text-align: center;
+  width: 75%;
+  font-family: Audiowide, sans-serif;
+  font-size: 75px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+
 .features {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
   width: 100%;
   display: flex;
 }
@@ -131,7 +142,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
   width: 100%;
   display: flex;
   position: relative;
@@ -188,7 +199,7 @@
 .how-it-works__blocks-group {
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 40px;
   display: flex;
 }
 
@@ -197,8 +208,8 @@
   justify-content: center;
   align-items: center;
   gap: 40px;
-  width: 190px;
-  height: 146px;
+  width: fit-content;
+  height: fit-content;
   display: flex;
 }
 
@@ -229,7 +240,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
   width: 100%;
   display: flex;
 }
@@ -305,5 +316,214 @@
   font-style: italic;
   font-weight: 200;
   line-height: normal;
+}
+
+@media (width <= 1231px) {
+  .hero__image {
+    object-fit: cover;
+    width: 400px;
+    height: 300px;
+  }
+
+  .quote {
+    font-size: 60px;
+  }
+
+  .features__item-box {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .how-it-works__mascot {
+    display: none;
+  }
+}
+
+@media (width <= 991px) {
+  .hero {
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+    gap: 30px;
+    height: fit-content;
+    padding: 30px 0;
+  }
+
+  .hero__info {
+    margin-left: 0;
+  }
+
+  .hero__title {
+    font-size: 35px;
+  }
+
+  .hero__start-button {
+    font-size: 20px;
+  }
+
+  .hero__start-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .hero__image {
+    width: 500px;
+    margin-right: 0;
+    rotate: 0grad;
+  }
+
+  .quote {
+    font-size: 50px;
+  }
+
+  .features__title, .how-it-works__title {
+    font-size: 35px;
+  }
+
+  .how-it-works__content {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    padding: 20px;
+    display: flex;
+  }
+
+  .how-it-works__number-group {
+    flex-direction: column;
+  }
+
+  .how-it-works__line {
+    width: 122px;
+    height: 122px;
+    rotate: 100grad;
+  }
+
+  .how-it-works__blocks-group {
+    flex-direction: column;
+    gap: 50px;
+    margin-right: 20px;
+  }
+
+  .how-it-works__block {
+    flex-direction: column-reverse;
+    gap: 30px;
+    width: fit-content;
+    height: fit-content;
+  }
+
+  .how-it-works__block-title {
+    font-size: 35px;
+  }
+
+  .how-it-works__block-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .how-it-works__mascot {
+    display: block;
+    top: 507px;
+    left: -60px;
+  }
+
+  .vwa__title {
+    font-size: 35px;
+  }
+
+  .vwa__pharagrph {
+    width: 315px;
+  }
+}
+
+@media (width <= 751px) {
+  .hero__title {
+    width: 75%;
+    font-size: 25px;
+  }
+
+  .hero__untertitle {
+    width: 70%;
+    font-size: 14px;
+  }
+
+  .hero__image {
+    width: 80%;
+    height: 180px;
+  }
+
+  .quote {
+    font-size: 30px;
+  }
+
+  .features__title {
+    font-size: 25px;
+  }
+
+  .features__item {
+    flex-direction: column;
+    gap: 20px;
+    width: fit-content;
+    height: fit-content;
+    padding: 20px;
+  }
+
+  .how-it-works__title {
+    font-size: 25px;
+  }
+
+  .how-it-works__content {
+    gap: 6px;
+  }
+
+  .how-it-works__blocks-group {
+    gap: 100px;
+    margin-right: 0;
+  }
+
+  .how-it-works__block-title {
+    font-size: 25px;
+  }
+
+  .how-it-works__mascot {
+    display: none;
+  }
+
+  .vwa {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    display: flex;
+  }
+
+  .vwa__title {
+    font-size: 25px;
+  }
+
+  .vwa__content {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .vwa__author-group {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    display: flex;
+  }
+
+  .vwa__author-img {
+    object-fit: cover;
+    width: 90%;
+    height: 300px;
+  }
+
+  .vwa__pharagrph {
+    text-align: center;
+    width: 90%;
+  }
 }
 /*# sourceMappingURL=LingoIQ.c5ecc01e.css.map */

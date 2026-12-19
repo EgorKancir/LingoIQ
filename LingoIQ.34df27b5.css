@@ -7,6 +7,7 @@ body {
   background-position: left 0 bottom 0, left 50% bottom 0, right -300px top 500px, left -340px bottom 430px, center;
   background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
   background-size: 100% 128px, 60% 230px, 755px 712px, 755px 712px, cover;
+  margin: 0;
   padding-bottom: 280px;
 }
 
@@ -15,7 +16,8 @@ body.no-scroll {
 }
 
 .container {
-  width: 1200px;
+  width: 100%;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 15px;
 }
@@ -64,6 +66,7 @@ button, input, label, form {
   border-radius: 50px;
   justify-content: space-between;
   align-items: center;
+  gap: 60px;
   height: 81px;
   margin-top: 40px;
   margin-bottom: 50px;
@@ -121,6 +124,9 @@ button, input, label, form {
 .header__language-button {
   background: inherit;
   background: none;
+}
+
+.header__language-button-img {
   width: 30px;
   height: 30px;
 }
@@ -198,7 +204,7 @@ button, input, label, form {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  padding: 10px;
+  padding: 10px 15px;
   font-family: Inter, sans-serif;
   font-size: 14px;
   font-weight: 800;
@@ -239,9 +245,10 @@ button, input, label, form {
 }
 
 .header-registration-popup__img {
+  object-fit: cover;
   border-radius: 50px;
-  width: 600px;
-  height: 600px;
+  width: 500px;
+  height: 500px;
 }
 
 .header-registration-popup__info-section {
@@ -267,7 +274,7 @@ button, input, label, form {
 .header-registration-popup__title {
   letter-spacing: 0;
   text-align: center;
-  width: 300px;
+  width: 400px;
   font-family: Inter, sans-serif;
   font-size: 64px;
   font-weight: 600;
@@ -443,6 +450,17 @@ button, input, label, form {
   padding: 0 10px;
 }
 
+.menu-body {
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  display: flex;
+}
+
+.menu-icon {
+  display: none;
+}
+
 .header__user-block {
   justify-content: center;
   align-items: center;
@@ -516,18 +534,7 @@ button, input, label, form {
   left: 15px;
 }
 
-.quote {
-  letter-spacing: 0;
-  text-align: center;
-  width: 75%;
-  font-family: Audiowide, sans-serif;
-  font-size: 75px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-}
-
-.footer {
+.footer__content {
   background: #0003;
   border: 1px solid #ffffff0d;
   border-radius: 50px;
@@ -535,7 +542,6 @@ button, input, label, form {
   justify-content: center;
   align-items: center;
   gap: 60px;
-  width: 1158px;
   margin: 50px auto 0;
   padding: 20px;
   display: flex;
@@ -567,7 +573,8 @@ button, input, label, form {
 
 .footer__politics-group {
   border-top: 2px solid #fff;
-  justify-content: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
   padding-top: 20px;
@@ -585,6 +592,7 @@ button, input, label, form {
 }
 
 .footer__rules-list {
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: 20px;
@@ -605,5 +613,348 @@ button, input, label, form {
   opacity: .7;
   display: block;
   transform: scale(1.02);
+}
+
+@media (width <= 1231px) {
+  .container {
+    width: 960px;
+  }
+
+  body {
+    background-position: left 0 bottom 0, left 50% bottom 0, right -200px top 400px, left -240px bottom 330px, center;
+    background-size: 100% 100px, 60% 200px, 528px 498px, 528px 498px, cover;
+    padding-bottom: 230px;
+  }
+
+  .home-navigation__list {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .home-navigation__item {
+    font-size: 25px;
+  }
+
+  .header__language-button-img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .header-language-popup {
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .header-language-popup__list {
+    flex-direction: row;
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .header-language-popup__button {
+    font-size: 20px;
+  }
+
+  .header__registration-block {
+    flex-direction: column-reverse;
+    gap: 40px;
+  }
+
+  .header__registration-signin {
+    font-size: 20px;
+  }
+
+  .header__registration-start {
+    gap: 10px;
+    font-size: 20px;
+  }
+
+  .header__registration-start-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header-registration-signup-popup {
+    flex-direction: column;
+  }
+
+  .header-registration-popup__img-block {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 30%;
+    padding: 30px 0;
+    display: flex;
+  }
+
+  .header-registration-popup__img {
+    width: 300px;
+    height: 300px;
+  }
+
+  .header-registration-popup__info-section {
+    border-radius: 50px 50px 0 0;
+    justify-content: start;
+    gap: 15px;
+    width: 100%;
+    height: 70%;
+    padding: 20px 0;
+  }
+
+  .header-registration-popup__text-group {
+    gap: 5px;
+  }
+
+  .header-registration-popup__title {
+    font-size: 50px;
+  }
+
+  .header-registration-popup__subtitle {
+    font-size: 25px;
+  }
+
+  .header-registration-popup__form {
+    gap: 20px;
+  }
+
+  .header-registration-popup__submit {
+    font-size: 18px;
+  }
+
+  .header-registration-popup__submit:hover {
+    opacity: .7;
+    transform: scale(1.03);
+  }
+
+  .header-registration-signup-popup__have-account, .header-registration-signin-popup__donothave-account {
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .header-registration-signup-popup__have-account-link, .header-registration-signin-popup__donothave-account-link {
+    font-size: 15px;
+  }
+
+  .header-registration-signup-popup__have-account-arrow, .header-registration-signin-popup__donothave-account-arrow {
+    width: 25px;
+    height: 25px;
+  }
+
+  .header-registration-signin-popup {
+    flex-direction: column;
+    padding: 40px 0;
+  }
+
+  .menu-icon {
+    cursor: pointer;
+    width: 34px;
+    height: 24px;
+    display: block;
+    position: relative;
+  }
+
+  .menu-icon__line, .menu-icon:before, .menu-icon:after {
+    content: "";
+    background-color: #fff;
+    border-radius: 20px;
+    width: 100%;
+    height: 3px;
+    transition: all .3s linear;
+    position: absolute;
+  }
+
+  .menu-icon:before {
+    top: 22%;
+  }
+
+  .menu-icon:after {
+    bottom: 35%;
+  }
+
+  .menu-icon__line:first-child {
+    top: 0;
+  }
+
+  .menu-icon__line:nth-child(2) {
+    bottom: 0;
+  }
+
+  .menu-icon__line {
+    transform: scale(1) translate(0, -50%);
+  }
+
+  .menu-icon._active {
+    z-index: 11;
+  }
+
+  .menu-icon._active span {
+    transform: scale(0) translate(0, -50%);
+  }
+
+  .menu-icon._active:before {
+    top: 50%;
+    transform: rotate(-45deg) translate(0, -50%);
+  }
+
+  .menu-icon._active:after {
+    bottom: 50%;
+    transform: rotate(45deg) translate(0, 50%);
+  }
+
+  .menu-body {
+    z-index: 10;
+    background: #00f;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 80px;
+    width: 100%;
+    height: 100%;
+    transition: all .8s ease-in-out;
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-100%);
+  }
+
+  .menu-body._active {
+    transform: translate(0);
+  }
+
+  body._lock {
+    overflow: hidden;
+  }
+
+  .header__user-block {
+    flex-direction: column-reverse;
+    gap: 30px;
+  }
+
+  .header__username {
+    text-align: center;
+    font-size: 25px;
+  }
+
+  .header__username-settings {
+    width: 90px;
+    height: 90px;
+  }
+
+  .header__username-avatar {
+    width: 85px;
+    height: 85px;
+  }
+
+  .footer__content {
+    gap: 40px;
+  }
+}
+
+@media (width <= 991px) {
+  .container {
+    width: 720px;
+  }
+
+  body {
+    background-position: left 0 bottom 0, left 50% bottom 0, right -100px top 400px, left -140px bottom 330px, center;
+    background-size: 100% 90px, 60% 170px, 369px 348px, 369px 348px, cover;
+    padding-bottom: 180px;
+  }
+
+  .footer__content {
+    gap: 30px;
+  }
+}
+
+@media (width <= 751px) {
+  .container {
+    width: 320px;
+    padding: 0 10px;
+  }
+
+  body {
+    background-position: left 0 bottom 0, left 50% bottom 10px, right -100px top 400px, left -140px bottom 330px, center;
+    background-size: 100% 90px, 70% 100px, 258px 243px, 258px 243px, cover;
+    padding-bottom: 120px;
+  }
+
+  .logo__image {
+    width: 130px;
+    height: 40px;
+  }
+
+  .header__content {
+    height: 60px;
+    padding: 0 20px;
+  }
+
+  .header-language-popup__list {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .header-language-popup__button {
+    font-size: 18px;
+  }
+
+  .header-registration-popup__img-block {
+    padding: 20px 0;
+  }
+
+  .header-registration-popup__img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .header-registration-popup__info-section {
+    padding: 20px 0;
+  }
+
+  .header-registration-popup__title {
+    font-size: 25px;
+  }
+
+  .header-registration-popup__subtitle {
+    font-size: 18px;
+  }
+
+  .header-registration-popup__form {
+    gap: 15px;
+    padding: 25px 20px;
+  }
+
+  .header-registration-popup__submit {
+    font-size: 15px;
+  }
+
+  .header-registration-signup-popup__have-account, .header-registration-signin-popup__donothave-account {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .header-registration-signup-popup__have-account-link, .header-registration-signin-popup__donothave-account-link {
+    font-size: 14px;
+  }
+
+  .header-registration-signup-popup__have-account-arrow, .header-registration-signin-popup__donothave-account-arrow {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header-registration-signin-popup {
+    flex-direction: column;
+    padding: 20px 0;
+  }
+
+  .footer__politics-group {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .footer__rules-list {
+    gap: 10px;
+  }
 }
 /*# sourceMappingURL=LingoIQ.34df27b5.css.map */

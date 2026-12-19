@@ -1,54 +1,61 @@
-<!DOCTYPE html><html lang=en><script type=importmap>{"imports":{"4OWXH":"/LingoIQ/raccoon-1.5dce9519.jpeg"}}</script><script type=module src=/LingoIQ/LingoIQ.6a7ca9ec.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>LingoIQ</title><link rel="icon shortcut" href=/LingoIQ/favicon.5f8fa445.svg type=image/x-icon><link rel=stylesheet href=/LingoIQ/LingoIQ.9a95f2df.css><link rel=stylesheet href=/LingoIQ/LingoIQ.1af9db9d.css><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Karantina:wght@300;400;700&amp;family=Squada+One&amp;display=swap" rel=stylesheet><body>
+<!DOCTYPE html><html lang=en><script type=importmap>{"imports":{"4OWXH":"/LingoIQ/raccoon-1.5dce9519.jpeg"}}</script><script type=module src=/LingoIQ/LingoIQ.3d36d1ca.js></script><meta charset=UTF-8><meta name=viewport content="width=device-width, initial-scale=1.0"><title>LingoIQ</title><link rel="icon shortcut" href=/LingoIQ/favicon.5f8fa445.svg type=image/x-icon><link rel=stylesheet href=/LingoIQ/LingoIQ.5fed3586.css><link rel=stylesheet href=/LingoIQ/LingoIQ.c3ffa60a.css><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=Karantina:wght@300;400;700&amp;family=Squada+One&amp;display=swap" rel=stylesheet><body>
     <header class="container header">
         <div class=header__content>
             <a class=logo__link href=/LingoIQ/index.html>
                 <img src=/LingoIQ/lingoiq_logo.c972175d.svg alt=logo class=logo__image>
             </a>
-            <nav class=home-navigation>
-                <ul class=home-navigation__list>
-                    <li class=home-navigation__item>
-                        <a class=home-navigation__link href=#features-id data-i18n=header.features>Features</a>
-                    </li>
-                    <li class=home-navigation__item>
-                        <a class=home-navigation__link href=#how-it-works-id data-i18n=header.howItWorks>How it works</a>
-                    </li>
-                    <li class=home-navigation__item>
-                        <a class=home-navigation__link href=#vwa-id>ABA</a>
-                    </li>
-                </ul>
-            </nav>
-            <div class=header__language>
-                <button type=button class=header__language-button id=language-toggle-btn>
-                    <img src=/LingoIQ/language-icon.3ed870db.svg alt="Language button">
-                </button>
-                
-                <div class="disable header-language-popup" id=language-popup>
-                    <ul class=header-language-popup__list>
-                        <li class=header-language-popup__item>
-                            <button class="header-language-popup__button header-language-popup__button--active" type=button data-lang=en>
-                                English
-                            </button>
+            <div class=menu-icon>
+                <span class=menu-icon__line></span>
+                <span class=menu-icon__line></span>
+            </div>
+            <div class=menu-body>
+                <nav class=home-navigation>
+                    <ul class=home-navigation__list>
+                        <li class=home-navigation__item>
+                            <a class=home-navigation__link href=#features-id data-i18n=header.features id=selected-option-1>Features</a>
                         </li>
-                        <li class=header-language-popup__item>
-                            <button class=header-language-popup__button type=button data-lang=de>
-                                Deutsch
-                            </button>
+                        <li class=home-navigation__item>
+                            <a class=home-navigation__link href=#how-it-works-id data-i18n=header.howItWorks id=selected-option-2>How
+                                it works</a>
                         </li>
-                        <li class=header-language-popup__item>
-                            <button class=header-language-popup__button type=button data-lang=uk>
-                                Українська
-                            </button>
+                        <li class=home-navigation__item>
+                            <a class=home-navigation__link href=#vwa-id id=selected-option-3>ABA</a>
                         </li>
                     </ul>
+                </nav>
+                <div class=header__language>
+                    <button type=button class=header__language-button id=language-toggle-btn>
+                        <img class=header__language-button-img src=/LingoIQ/language-icon.3ed870db.svg alt="Language button">
+                    </button>
+                    
+                    <div class="disable header-language-popup" id=language-popup>
+                        <ul class=header-language-popup__list>
+                            <li class=header-language-popup__item>
+                                <button class="header-language-popup__button header-language-popup__button--active" type=button data-lang=en>
+                                    English
+                                </button>
+                            </li>
+                            <li class=header-language-popup__item>
+                                <button class=header-language-popup__button type=button data-lang=de>
+                                    Deutsch
+                                </button>
+                            </li>
+                            <li class=header-language-popup__item>
+                                <button class=header-language-popup__button type=button data-lang=uk>
+                                    Українська
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                    
                 </div>
-                
-            </div>
-            <div class=header__registration-block>
-                <button type=button class=header__registration-signin id=open-signin-btn data-i18n=header.signIn>Sign in</button>
-                <button type=button class=header__registration-start id=open-signup-btn>
-                    <span data-i18n=header.startLearning>Start Learning</span>
-                    <img src=/LingoIQ/play.a9d62ba1.svg alt=icon class=header__registration-start-icon>
-                </button>
+                <div class=header__registration-block>
+                    <button type=button class=header__registration-signin id=open-signin-btn data-i18n=header.signIn>Sign in</button>
+                    <button type=button class=header__registration-start id=open-signup-btn>
+                        <span data-i18n=header.startLearning>Start Learning</span>
+                        <img src=/LingoIQ/play.a9d62ba1.svg alt=icon class=header__registration-start-icon>
+                    </button>
+                </div>
             </div>
         </div>
         
@@ -59,7 +66,8 @@
             <div class=header-registration-popup__info-section>
                 <div class=header-registration-popup__text-group>
                     <h1 class=header-registration-popup__title data-i18n=header.hello>Hello!</h1>
-                    <h2 class=header-registration-popup__subtitle data-i18n=header.craeteYourAccount>Create your Account</h2>
+                    <h2 class=header-registration-popup__subtitle data-i18n=header.craeteYourAccount>Create your
+                        Account</h2>
                 </div>
 
                 
@@ -249,36 +257,39 @@
             </div>
         </div>
     </main>
-    <footer class=footer>
-        <a href=# class=footer-panel__logo-link>
-            <img src=/LingoIQ/lingoiq_logo-footer.d79c25c9.svg alt=logo class=footer-panel__logo-img>
-        </a>
-        <div class=footer__social-media>
-            <a href=# class=footer__social-media-link>
-                <img src=/LingoIQ/youtube.e0150c7f.svg alt=Youtube class=footer__social-media-icon>
+    <footer class="container footer">
+        <div class=footer__content>
+            <a href=# class=footer-panel__logo-link>
+                <img src=/LingoIQ/lingoiq_logo-footer.d79c25c9.svg alt=logo class=footer-panel__logo-img>
             </a>
-            <a href=# class=footer__social-media-link>
-                <img src=/LingoIQ/github.6fc80c25.svg alt=GitHub class=footer__social-media-icon>
-            </a>
-            <a href=# class=footer__social-media-link>
-                <img src=/LingoIQ/insta.d0d8ff0d.svg alt=Instagram class=footer__social-media-icon>
-            </a>
-        </div>
-        <div class=footer__politics-group style=justify-content:space-between;gap:0>
-            <p class=footer__copyrighting>© 2026 LingoIQ</p>
-            <ul class=footer__rules-list>
-                <li class=footer__rules-item>
-                    <a href=/LingoIQ/privacy.html class=footer__rules-link data-i18n=footer.privacy>Privacy</a>
-                </li>
-                <li class=footer__rules-item>
-                    <a href=/LingoIQ/terms.html class=footer__rules-link data-i18n=footer.terms>Terms</a>
-                </li>
-                <li class=footer__rules-item>
-                    <a href=/LingoIQ/cookies.html class=footer__rules-link data-i18n=footer.cookies>Cookies</a>
-                </li>
-            </ul>
+            <div class=footer__social-media>
+                <a href=# class=footer__social-media-link>
+                    <img src=/LingoIQ/youtube.e0150c7f.svg alt=Youtube class=footer__social-media-icon>
+                </a>
+                <a href=# class=footer__social-media-link>
+                    <img src=/LingoIQ/github.6fc80c25.svg alt=GitHub class=footer__social-media-icon>
+                </a>
+                <a href=# class=footer__social-media-link>
+                    <img src=/LingoIQ/insta.d0d8ff0d.svg alt=Instagram class=footer__social-media-icon>
+                </a>
+            </div>
+            <div class=footer__politics-group>
+                <p class=footer__copyrighting>© 2026 LingoIQ</p>
+                <ul class=footer__rules-list>
+                    <li class=footer__rules-item>
+                        <a href=/LingoIQ/privacy.html class=footer__rules-link data-i18n=footer.privacy>Privacy</a>
+                    </li>
+                    <li class=footer__rules-item>
+                        <a href=/LingoIQ/terms.html class=footer__rules-link data-i18n=footer.terms>Terms</a>
+                    </li>
+                    <li class=footer__rules-item>
+                        <a href=/LingoIQ/cookies.html class=footer__rules-link data-i18n=footer.cookies>Cookies</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </footer>
 
-    <script type=module src=/LingoIQ/LingoIQ.88c34c15.js></script>
+    <script type=module src=/LingoIQ/LingoIQ.f94ad1b4.js></script>
+
 

@@ -596,4 +596,23 @@
   top: 100px;
   left: -185px;
 }
+
+@media (width <= 1231px) {
+  .user-info {
+    z-index: 1000;
+    width: 310px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .user-info__group {
+    width: 310px;
+  }
+
+  .user-info__button-logout {
+    font-size: 20px;
+  }
+}
 /*# sourceMappingURL=userpage.48461685.css.map */

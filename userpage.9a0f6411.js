@@ -766,6 +766,23 @@ document.addEventListener('DOMContentLoaded', ()=>{
         await (0, _calendarJs.initCalendar)(user);
     });
 });
+// Modal
+const iconMenu = document.querySelector('.menu-icon');
+if (iconMenu) {
+    const menuBody = document.querySelector('.menu-body');
+    const selectedOption1 = document.getElementById('selected-option-1');
+    const selectedOption2 = document.getElementById('selected-option-2');
+    const selectedOption3 = document.getElementById('selected-option-3');
+    function closeMenu() {
+        document.body.classList.toggle('_lock');
+        iconMenu.classList.toggle('_active');
+        menuBody.classList.toggle('_active');
+    }
+    iconMenu.addEventListener("click", closeMenu);
+    selectedOption1.addEventListener("click", closeMenu);
+    selectedOption2.addEventListener("click", closeMenu);
+    selectedOption3.addEventListener("click", closeMenu);
+}
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ТА ЛОГІКА ФОРМ
 // ============================================================================
