@@ -18,7 +18,7 @@
         "console": "Console",
         "glossary": "Glossary",
         "rules": "Rules",
-        "training-center": "Training Center",
+        "training-center": "Training",
         "statistic": "Statistic",
         "welcomeBack": "Welcome Back"
     },
@@ -101,7 +101,8 @@
         "quote-make-it": "Make it make sense, don't just make it stick."
     },
     "website": {
-        "websites": "Websites"
+        "websites": "Websites",
+        "open": "Open"
     },
     "glossary": {
         "glossary": "Glossary",

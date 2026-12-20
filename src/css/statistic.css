@@ -2,6 +2,7 @@
     width: 120px;
     height: 120px;
 }
+
 .statistic__title {
     font-family: 'Squada One', sans-serif;
     font-weight: 400;
@@ -10,6 +11,7 @@
     line-height: normal;
     text-align: center;
 }
+
 .statistic-group {
     display: flex;
     justify-content: center;
@@ -21,6 +23,7 @@
     background: linear-gradient(rgba(0, 1, 5, 0.4) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .statistic-group__element {
     width: 200px;
     height: 200px;
@@ -33,32 +36,65 @@
     border-radius: 50px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .statistic-group__element-title {
     width: 134px;
     height: 72px;
     text-align: center;
     font-family: 'Inter', sans-serif;
-    font-weight: 800; 
+    font-weight: 800;
     font-size: 30px;
     letter-spacing: 0px;
-    line-height: normal; 
+    line-height: normal;
 }
+
 .statistic-group__data-backround {
     padding: 10px;
     background: rgba(48, 177, 236, 1);
     border-radius: 20px;
 }
+
 .statistic-group__data {
     font-family: 'Inter', sans-serif;
-    font-weight: 700; 
+    font-weight: 700;
     font-size: 25px;
     letter-spacing: 0px;
-    line-height: normal; 
+    line-height: normal;
 }
+
 /* -----------------------------------------------------------------------------RESPONSIVE---------------------------------------------------------- */
 
-@media (max-width: 1231px) {}
+@media (max-width: 1231px) {
+    .statistic__title {
+        font-size: 80px;
+    }
+}
 
-@media (max-width: 991px) {}
+@media (max-width: 991px) {
+    .statistic__icon {
+        width: 100px;
+        height: 100px;
+    }
+    .statistic__title {
+        font-size: 60px;
+    }
+}
 
-@media (max-width: 751px) {}
+@media (max-width: 751px) {
+    .statistic__icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .statistic__title {
+        font-size: 50px;
+    }
+
+    .statistic-group__element-title {
+        font-size: 25px;
+    }
+
+    .statistic-group__data {
+        font-size: 20px;
+    }
+}

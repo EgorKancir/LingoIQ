@@ -19,7 +19,7 @@
         "console": "Konsole",
         "glossary": "Glossar",
         "rules": "Regeln",
-        "training-center": "Training Center",
+        "training-center": "Training",
         "statistic": "Statistik",
         "nativlang": "Muttersprache:",
         "days": "Tage:",
@@ -107,7 +107,8 @@
         "quote-make-it": "Verstehe den Sinn, statt nur auswendig zu lernen."
     },
     "website": {
-        "websites": "Websites"
+        "websites": "Websites",
+        "open": "Öffnen"
     },
     "glossary": {
         "glossary": "Glossar",

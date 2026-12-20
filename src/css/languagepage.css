@@ -6,12 +6,13 @@
     object-position: center;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .language-name {
     font-family: 'Squada One', sans-serif;
-    font-weight: 400; 
+    font-weight: 400;
     font-size: 100px;
     letter-spacing: 0px;
-    line-height: normal; 
+    line-height: normal;
     text-align: center;
 }
 
@@ -24,58 +25,65 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     background: linear-gradient(rgba(0, 1, 5, 0.4) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
     border-radius: 50px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .progress__title {
     font-family: 'Inter', sans-serif;
-    font-style: italic; 
-    font-weight: 900; 
+    font-style: italic;
+    font-weight: 900;
     font-size: 45px;
-    line-height: normal; 
+    line-height: normal;
     letter-spacing: 0px;
     text-align: center;
 }
+
 .progress__info-group {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 20px;
 }
+
 .progress__days {
     font-family: 'Inter', sans-serif;
-    font-weight: 700; 
+    font-weight: 700;
     font-size: 18px;
     letter-spacing: 0px;
     line-height: normal;
     text-align: left;
 }
+
 .progress__days-number {
     font-family: 'Inter', sans-serif;
-    font-weight: 300; 
+    font-weight: 300;
     font-size: 18px;
     letter-spacing: 0px;
     line-height: normal;
     text-align: left;
 }
+
 .progress__words {
     font-family: 'Inter', sans-serif;
-    font-weight: 700; 
+    font-weight: 700;
     font-size: 18px;
     letter-spacing: 0px;
     line-height: normal;
     text-align: left;
 }
+
 .progress__words-number {
     font-family: 'Inter', sans-serif;
-    font-weight: 300; 
+    font-weight: 300;
     font-size: 18px;
     letter-spacing: 0px;
     line-height: normal;
     text-align: left;
 }
+
 .progress__graph {
     background: rgba(255, 255, 255, 0.3);
     display: flex;
@@ -86,6 +94,7 @@
     padding: 3px;
     border-radius: 20px;
 }
+
 .progress__graph-block {
     background: rgba(0, 60, 255, 1);
     border: 1px solid rgb(255 255 255 / 5%);
@@ -96,13 +105,14 @@
     height: 42px;
     border-radius: 20px;
 }
+
 .progress__graph-percent {
     font-family: 'Inter', sans-serif;
-    font-weight: 700; 
+    font-weight: 700;
     font-size: 20px;
     letter-spacing: 0px;
-    line-height: normal; 
-    opacity: 1; 
+    line-height: normal;
+    opacity: 1;
     color: black;
 }
 
@@ -115,26 +125,29 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-    gap: 20px;
+    gap: 30px;
     background: linear-gradient(rgba(0, 1, 5, 0.4) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
     border-radius: 50px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .web-navigation__title {
     font-family: 'Inter', sans-serif;
-    font-style: italic; 
-    font-weight: 900; 
+    font-style: italic;
+    font-weight: 900;
     font-size: 45px;
-    line-height: normal; 
+    line-height: normal;
     letter-spacing: 0px;
     text-align: center;
 }
+
 .web-navigation__pages-list {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 62px;
 }
+
 .web-navigation__page-link {
     width: 240px;
     height: 240px;
@@ -147,31 +160,145 @@
     background: linear-gradient(135deg, #7E8AF4 22%, #0012C4 85%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .web-navigation__page-icon {
     width: 100px;
     height: 100px;
 }
+
 .web-navigation__page-name {
     width: 200px;
     height: 65px;
     font-family: 'Inter', sans-serif;
-    font-weight: 900; 
+    font-weight: 900;
     font-size: 30px;
     letter-spacing: 0px;
-    line-height: normal; 
+    line-height: normal;
     text-align: center;
     display: flex;
     justify-content: center;
     align-items: center;
 }
+
 .web-navigation__page-link:hover {
     transform: scale(1.04);
 }
 
 /* -----------------------------------------------------------------------------RESPONSIVE---------------------------------------------------------- */
 
-@media (max-width: 1231px) {}
+@media (max-width: 1231px) {
+    .languge-falg {
+        width: 120px;
+        height: 120px;
+    }
 
-@media (max-width: 991px) {}
+    .language-name {
+        font-size: 80px;
+    }
 
-@media (max-width: 751px) {}
+    /* |----------------------------------------WEB-NAVIAGTION-------------------------------------------| */
+
+
+    .web-navigation__pages-list {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 991px) {
+    .languge-falg {
+        width: 100px;
+        height: 100px;
+    }
+
+    .language-name {
+        font-size: 60px;
+    }
+
+    /* |----------------------------------------PROGRESS--------------------------------------------| */
+
+    .progress__title {
+        font-size: 35px;
+    }
+
+    /* |----------------------------------------WEB-NAVIAGTION-------------------------------------------| */
+
+    .web-navigation__title {
+        font-size: 35px;
+    }
+
+    .web-navigation__page-link {
+        width: 200px;
+        height: 200px;
+    }
+
+    .web-navigation__page-icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .web-navigation__page-name {
+        width: 180px;
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 751px) {
+    .languge-falg {
+        width: 90px;
+        height: 90px;
+    }
+
+    .language-name {
+        font-size: 50px;
+    }
+
+    /* |----------------------------------------PROGRESS--------------------------------------------| */
+
+    .progress {
+        width: 280px;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .progress__title {
+        font-size: 25px;
+    }
+
+    .progress__graph {
+        width: 275px;
+        height: 30px;
+    }
+
+    .progress__graph-block {
+        height: 30px;
+    }
+
+    .progress__graph-percent {
+        font-size: 14px;
+    }
+
+    /* |----------------------------------------WEB-NAVIAGTION-------------------------------------------| */
+
+    .web-navigation__title {
+        font-size: 25px;
+    }
+
+    .web-navigation__pages-list {
+        gap: 40px;
+    }
+
+    .web-navigation__page-link {
+        width: 180px;
+        height: 180px;
+    }
+
+    .web-navigation__page-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .web-navigation__page-name {
+        width: 160px;
+        font-size: 20px;
+    }
+}

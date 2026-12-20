@@ -2,6 +2,7 @@
     width: 120px;
     height: 120px;
 }
+
 .training-center__title {
     font-family: 'Squada One', sans-serif;
     font-weight: 400;
@@ -10,6 +11,7 @@
     line-height: normal;
     text-align: center;
 }
+
 .training-group {
     display: flex;
     justify-content: center;
@@ -21,6 +23,7 @@
     background: linear-gradient(rgba(0, 1, 5, 0.4) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .training-block {
     width: 210px;
     height: 210px;
@@ -33,24 +36,31 @@
     padding: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
 .training-block__icon {
     width: 70px;
     height: 70px;
 }
+
 .training-block__date {
     font-family: 'Inter', sans-serif;
-    font-weight: 900; /* Black */
+    font-weight: 900;
+    /* Black */
     font-size: 20px;
     letter-spacing: 0px;
-    line-height: normal; /* Auto */
+    line-height: normal;
+    /* Auto */
     text-align: center;
 }
+
 .training-block__button {
     font-family: 'Inter', sans-serif;
-    font-weight: 900; /* Black */
+    font-weight: 900;
+    /* Black */
     font-size: 25px;
     letter-spacing: 0px;
-    line-height: normal; /* Auto */
+    line-height: normal;
+    /* Auto */
     text-align: center;
     background: linear-gradient(90deg, #00E659 0%, #30B385 45%, #4A8FD2 100%);
     color: white;
@@ -58,10 +68,12 @@
     height: 50px;
     border-radius: 20px;
 }
+
 .training-block__button:hover {
     transform: scale(1.03);
     opacity: 0.7;
 }
+
 /* POPUP */
 .training-console {
     position: fixed;
@@ -69,21 +81,21 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background:url("../img/brain1part.png"),
-    url("../img/brain2part.png"), 
-    linear-gradient(rgba(0, 1, 5, 1) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
+    background: url("../img/brain1part.png"),
+        url("../img/brain2part.png"),
+        linear-gradient(rgba(0, 1, 5, 1) 0%, rgba(0, 18, 196, 1) 60%, rgba(48, 177, 236, 1) 100%);
     background-repeat: no-repeat, no-repeat, no-repeat;
     background-size: 755px 712px, 755px 712px, cover;
-    background-position: left -340px bottom 50%, right -300px bottom 70%, center;  
+    background-position: left -340px bottom 50%, right -300px bottom 70%, center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     z-index: 1000;
 }
+
 .training-console__info {
-    width: 1200px;
-    padding: 0 15px;
+    width: 100%;
     margin: 50px auto 0;
     display: flex;
     justify-content: center;
@@ -92,78 +104,94 @@
     gap: 40px;
     position: relative;
 }
+
 .training-console__back-btn {
     position: absolute;
     top: -25px;
-    left: 0;
+    left: 20px;
     font-family: 'Inter', sans-serif;
-    font-weight: 800; /* Extra Bold */
+    font-weight: 800;
+    /* Extra Bold */
     font-size: 25px;
     color: white;
 }
+
 .training-console__back-btn:hover {
     transform: scale(1.03);
     opacity: 0.7;
 }
+
 .training-console__counter {
     display: block;
     border-radius: 50px;
     font-family: 'Inter', sans-serif;
-    font-weight: 800; /* Extra Bold */
+    font-weight: 800;
+    /* Extra Bold */
     font-size: 36px;
     letter-spacing: 0px;
-    line-height: normal; /* Auto */
+    line-height: normal;
+    /* Auto */
     text-align: center;
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgb(255 255 255 / 5%);
     padding: 5px 30px;
 }
+
 .training-console__main-word {
     font-family: 'Inter', sans-serif;
-    font-weight: 600; /* Semi Bold */
+    font-weight: 600;
+    /* Semi Bold */
     font-size: 70px;
     letter-spacing: 0px;
-    line-height: normal; /* Auto */
+    line-height: normal;
+    /* Auto */
     text-align: center;
     padding: 15px 30px;
     background: rgba(255, 255, 255, 0.3);
     border: 1px solid rgb(255 255 255 / 5%);
     border-radius: 50px;
 }
+
 .training-console__repeating-icon {
     width: 50px;
     height: 50px;
 }
+
 .training-console__translation-element {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 20px;
-    padding: 20px 30px;
+    padding: 20px;
     border-radius: 50px;
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid rgba(255, 255, 255, 0.05);
     cursor: pointer;
 }
+
 .training-console__translation-element:hover {
     transform: scale(1.03);
     opacity: 0.7;
 }
+
 .training-console__translation-cover-img {
     width: 60px;
     height: 60px;
 }
+
 .training-console__translation-word {
     font-family: 'Inter', sans-serif;
-    font-weight: 800; 
+    font-weight: 800;
     font-size: 25px;
     letter-spacing: 0px;
     line-height: normal;
+    text-align: center;
 }
+
 .training-console__buttons-group {
     width: 100%;
-    height: 400px;
+    padding: 40px 0;
     background: rgba(255, 255, 255, 0.3);
     border: 1px solid rgb(255 255 255 / 5%);
     display: flex;
@@ -173,6 +201,7 @@
     gap: 40px;
     margin-top: 20px;
 }
+
 .training-console__btn {
     display: flex;
     justify-content: center;
@@ -180,7 +209,7 @@
     gap: 10px;
     padding: 15px;
     font-family: 'Inter', sans-serif;
-    font-weight: 400; 
+    font-weight: 400;
     font-size: 30px;
     letter-spacing: 0px;
     color: white;
@@ -188,27 +217,146 @@
     border-radius: 50px;
     border: 1px solid rgb(255 255 255 / 5%);
 }
+
 .training-console__btn:hover {
     transform: scale(1.03);
     opacity: 0.7;
 }
+
 .training-console__btn--known {
     background: rgba(0, 197, 26, 0.5);
 }
+
 .training-console__input-icon {
     width: 30px;
     height: 30px;
 }
+
 .training-console__btn--practice {
     background: rgba(215, 204, 42, 0.5);
 }
+
 .training-console__btn--unknown {
     background: rgba(197, 0, 0, 0.5);
 }
+
 /* -----------------------------------------------------------------------------RESPONSIVE---------------------------------------------------------- */
 
-@media (max-width: 1231px) {}
+@media (max-width: 1231px) {
+    .training-center__icon {
+        width: 120px;
+        height: 120px;
+    }
 
-@media (max-width: 991px) {}
+    .training-center__title {
+        font-size: 80px;
+    }
 
-@media (max-width: 751px) {}
+    /* POPUP */
+
+    .training-console {
+        background-size: 600px 550px, 600px 550px, cover;
+        background-position: left -240px bottom 50%, right -200px bottom 70%, center;
+    }
+
+    .training-console__info {
+        gap: 30px;
+    }
+
+    .training-console__translation-cover-img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .training-console__buttons-group {
+        padding: 30px 0;
+        gap: 30px;
+    }
+}
+
+@media (max-width: 991px) {
+    .training-center__icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .training-center__title {
+        font-size: 60px;
+    }
+
+    .training-block {
+        width: 200px;
+        height: 200px;
+    }
+
+    .training-block__icon {
+        width: 60px;
+        height: 60px;
+    }
+    /* POPUP */
+
+    .training-console {
+        background-size: 600px 550px, 600px 550px, cover;
+        background-position: left -340px bottom 50%, right -300px bottom 70%, center;
+    }
+
+
+    .training-console__main-word {
+        font-size: 60px;
+    }
+
+    .training-console__translation-cover-img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .training-console__buttons-group {
+        padding: 25px 0;
+        gap: 25px;
+    }
+
+    .training-console__btn {
+        font-size: 25px; 
+    }
+}
+
+@media (max-width: 751px) {
+    .training-center__icon {
+        width: 90px;
+        height: 90px;
+    }
+
+    .training-center__title {
+        font-size: 50px;
+    }
+
+    .training-block {
+        width: 180px;
+        height: 180px;
+    }
+
+    .training-block__icon {
+        width: 50px;
+        height: 50px;
+    }
+     /* POPUP */
+
+    .training-console {
+        background-size: 300px 250px, 300px 250px, cover;
+        background-position: left -150px bottom 50%, right -150px bottom 70%, center;
+    }
+
+    .training-console__main-word {
+        max-width: 250px;
+        font-size: 40px;
+        padding: 15px 10px;
+    }
+    .training-console__translation-element {
+        max-width: 250px;
+        padding: 15px 10px;
+    }
+    .training-console__translation-cover-img {
+        width: 50px;
+        height: 50px;
+    }
+}

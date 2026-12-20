@@ -81,6 +81,7 @@
     letter-spacing: 0px;
     line-height: normal;
     color: black;
+    text-align: center;
 }
 
 .user-info__button-logout {
@@ -642,12 +643,21 @@
     line-height: normal;
     letter-spacing: 0px;
     text-align: center;
-    color: rgba(0, 133, 234, 1);
+    color: white;
+    height: 30px;
+    padding: 0 5px;
+    box-sizing: border-box;
+    border: white 4px solid;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .websites__link:hover {
     transform: scale(1.03);
-    color: rgb(126, 126, 255);
+    color: black;
+    background-color: white;
 }
 
 .websites__mascot {

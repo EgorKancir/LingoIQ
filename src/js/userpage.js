@@ -17,6 +17,11 @@ let selectedAvatarURL = '';
 let isRedirecting = false;
 let currentUserLanguages = [];
 
+function getCurrentLangShort() {
+    const rawLang = localStorage.getItem('lingoiq_lang') || 'en';
+    return rawLang.substring(0, 2).toLowerCase();
+}
+
 // ============================================================================
 // 2. ІНІЦІАЛІЗАЦІЯ СТОРІНКИ ТА ПЕРЕВІРКА СЕСІЇ
 // ============================================================================
@@ -53,27 +58,6 @@ document.addEventListener('DOMContentLoaded', () => {
         await initCalendar(user);
     });
 });
-
-// Modal
-
-const iconMenu = document.querySelector('.menu-icon');
-
-if (iconMenu) {
-    const menuBody = document.querySelector('.menu-body');
-    const selectedOption1 = document.getElementById('selected-option-1');
-    const selectedOption2 = document.getElementById('selected-option-2');
-    const selectedOption3 = document.getElementById('selected-option-3');
-
-    function closeMenu() {
-        document.body.classList.toggle('_lock');
-        iconMenu.classList.toggle('_active');
-        menuBody.classList.toggle('_active');
-    }
-    iconMenu.addEventListener("click", closeMenu);
-    selectedOption1.addEventListener("click", closeMenu);
-    selectedOption2.addEventListener("click", closeMenu);
-    selectedOption3.addEventListener("click", closeMenu);
-}
 
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ТА ЛОГІКА ФОРМ
@@ -129,18 +113,17 @@ async function handleFormSubmit(e) {
     const submitBtn = document.getElementById('edit-user-info-btn');
     const newUsername = document.getElementById('username-edit')?.value.trim();
     const newNativeLang = document.getElementById('native-lang-input')?.value.trim();
+    const currentLang = getCurrentLangShort();
 
     try {
         if (submitBtn) {
             submitBtn.disabled = true;
-            const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
             const savingTexts = {
                 en: 'Saving...',
                 de: 'Wird gespeichert...',
                 uk: 'Збереження...'
             };
-
-            submitBtn.textContent = savingTexts[currentLang] || savingTexts['en'];
+            submitBtn.textContent = savingTexts[currentLang] || savingTexts.en;
         }
 
         const firestoreUpdates = {};
@@ -157,25 +140,21 @@ async function handleFormSubmit(e) {
 
     } catch (error) {
         console.error('Помилка збереження:', error);
-        const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
         const alerts = {
             en: 'Failed to save changes.',
             de: 'Änderungen konnten nicht gespeichert werden.',
             uk: 'Не вдалося зберегти зміни.'
         };
-
-        alert(alerts[currentLang] || alerts['en']);
+        alert(alerts[currentLang] || alerts.en);
     } finally {
         if (submitBtn) {
             submitBtn.disabled = false;
-            const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
             const saveTexts = {
                 en: 'Save',
-                de: 'Gespeichert',
-                uk: 'Збережено'
+                de: 'Speichern',
+                uk: 'Зберегти'
             };
-
-            submitBtn.textContent = saveTexts[currentLang] || saveTexts['en'];
+            submitBtn.textContent = saveTexts[currentLang] || saveTexts.en;
         }
     }
 }
@@ -227,19 +206,19 @@ function getSelectedLanguageCode() {
     return code;
 }
 
-async function loadUserLanguages(userId) {
+export async function loadUserLanguages(userId) {
     try {
-        const userDocRef = doc(db, "users", userId);
+        const userDocRef = doc(db, 'users', userId);
         const userSnap = await getDoc(userDocRef);
         return userSnap.exists() ? (userSnap.data().languages || []) : [];
     } catch (error) {
-        console.error("Помилка завантаження мов з бази:", error);
+        console.error('Помилка завантаження мов з бази:', error);
         return [];
     }
 }
 
-async function saveLanguageToFirestore(userId, langCode) {
-    const userDocRef = doc(db, "users", userId);
+export async function saveLanguageToFirestore(userId, langCode) {
+    const userDocRef = doc(db, 'users', userId);
     await updateDoc(userDocRef, {
         languages: arrayUnion({ code: langCode, addedAt: new Date().toISOString() })
     });
@@ -249,7 +228,7 @@ async function saveLanguageToFirestore(userId, langCode) {
 // 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI)
 // ============================================================================
 
-function getFlagUrl(langCode) {
+export function getFlagUrl(langCode) {
     const lower = langCode.toLowerCase();
 
     const flagMap = {
@@ -271,7 +250,7 @@ function getFlagUrl(langCode) {
     return `https://flagcdn.com/${countryCode.toLowerCase()}.svg`;
 }
 
-function renderUserLanguages(userLanguages = []) {
+export function renderUserLanguages(userLanguages = []) {
     const languageListContainer = document.querySelector('.your-languages__language-list');
     if (!languageListContainer) return;
 
@@ -328,9 +307,7 @@ function initYourLanguagesLogic() {
             e.preventDefault();
             const langCode = getSelectedLanguageCode();
             const user = auth.currentUser;
-
-            // Поточна мова інтерфейсу для alert
-            const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
+            const currentLang = getCurrentLangShort();
 
             const alerts = {
                 selectLanguage: {
@@ -377,7 +354,7 @@ function initYourLanguagesLogic() {
 
                 form.classList.add('disable');
                 if (addBtn) addBtn.classList.remove('disable');
-                input.value = '';
+                if (input) input.value = '';
             } catch (error) {
                 console.error('Save language error:', error);
                 alert(alerts.saveError[currentLang] || alerts.saveError.en);

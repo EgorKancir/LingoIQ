@@ -14,6 +14,8 @@ let selectedAvatarURL = '';
 // ============================================================================
 
 export function initHeader() {
+    initBurgerMenu();
+
     const userInfoPopup = document.querySelector('.user-info');
     const closePopupBtn = document.querySelector('.user-info__button-close');
     const userMenuTrigger = document.querySelector('.header__username-settings') || document.querySelector('.header__username');
@@ -60,7 +62,7 @@ export function initHeader() {
             e.stopPropagation();
             userSection.classList.add('disable');
             editForm.classList.remove('disable');
-            
+
             // Підставляємо поточні значення в інпути при відкритті
             const currentNameEl = document.querySelector('.user-info__username');
             const nameInput = document.getElementById('username-edit');
@@ -120,6 +122,33 @@ export function initHeader() {
             }
         }
     });
+}
+
+// ============================================================================
+// БУРГЕР-МЕНЮ (БЕЗПЕЧНА ІНІЦІАЛІЗАЦІЯ ДЛЯ ВСІХ СТОРІНОК)
+// ============================================================================
+
+export function initBurgerMenu() {
+    const iconMenu = document.querySelector('.menu-icon');
+    if (!iconMenu) return;
+
+    const menuBody = document.querySelector('.menu-body');
+    const selectedOption1 = document.getElementById('selected-option-1');
+    const selectedOption2 = document.getElementById('selected-option-2');
+    const selectedOption3 = document.getElementById('selected-option-3');
+
+    function toggleMenu() {
+        document.body.classList.toggle('_lock');
+        iconMenu.classList.toggle('_active');
+        if (menuBody) {
+            menuBody.classList.toggle('_active');
+        }
+    }
+
+    iconMenu.addEventListener('click', toggleMenu);
+    if (selectedOption1) selectedOption1.addEventListener('click', toggleMenu);
+    if (selectedOption2) selectedOption2.addEventListener('click', toggleMenu);
+    if (selectedOption3) selectedOption3.addEventListener('click', toggleMenu);
 }
 
 // ============================================================================
@@ -225,7 +254,7 @@ export async function loadHeaderUserData(user) {
         const name = data.displayName || user.displayName || 'Learner';
         const currentAvatar = data.photoURL || user.photoURL || defaultAvatar;
         const nativeLang = data.nativeLang || 'uk';
-        
+
         let days = 0;
         if (data.createdAt) {
             const regDate = new Date(data.createdAt);

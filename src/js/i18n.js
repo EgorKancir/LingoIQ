@@ -18,7 +18,7 @@ function getNestedValue(obj, keyPath) {
 // 2. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI) ТА ПЕРЕКЛАДУ
 // ============================================================================
 
-function applyTranslations(lang) {
+export function applyTranslations(lang) {
     const currentTranslation = translations[lang] || translations.en;
 
     // 1. Переклад звичайного тексту (для елементів з data-i18n)

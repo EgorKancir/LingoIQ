@@ -19,7 +19,7 @@
         "console": "Консоль",
         "glossary": "Глосарій",
         "rules": "Правила",
-        "training-center": "Тренувальний центр",
+        "training-center": "Тренування",
         "statistic": "Статистика",
         "nativlang": "Рідна мова:",
         "days": "Днів:",
@@ -107,7 +107,8 @@
         "quote-make-it": "Осмислюй матеріал, а не просто зазубрюй."
     },
     "website": {
-        "websites": "Вебсайти"
+        "websites": "Вебсайти",
+        "open": "Відкрити"
     },
     "glossary": {
         "glossary": "Глосарій",

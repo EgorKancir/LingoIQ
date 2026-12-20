@@ -8,7 +8,7 @@ import { doc, getDoc } from 'firebase/firestore';
 // Допоміжна функція для отримання посилань на прапори з FlagCDN
 function getFlagUrl(langCode) {
     const lower = (langCode || 'en').toLowerCase();
-    
+
     // Словник виключень мова -> країна
     const flagMap = {
         en: 'gb', // Англійська -> Велика Британія
@@ -47,6 +47,63 @@ const LANGUAGE_NAMES = {
     sv: 'Svenska'
 };
 
+// ============================================================================
+// СИСТЕМА ЛОКАЛІЗАЦІЇ (LINGOIQ_LANG)
+// ============================================================================
+
+function getCurrentLang() {
+    const rawLang = localStorage.getItem('lingoiq_lang') || 'en';
+    return rawLang.substring(0, 2).toLowerCase();
+}
+
+const CALENDAR_LOCALIZATION = {
+    loading: {
+        en: 'Loading calendar schedule...',
+        de: 'Kalenderplan wird geladen...',
+        uk: 'Завантаження розкладу календаря...'
+    },
+    noData: {
+        en: 'No data found.',
+        de: 'Keine Daten gefunden.',
+        uk: 'Даних не знайдено.'
+    },
+    failedToLoad: {
+        en: 'Failed to load calendar',
+        de: 'Kalender konnte nicht geladen werden',
+        uk: 'Не вдалося завантажити календар'
+    },
+    noTasks: {
+        en: 'No active repetition tasks found!',
+        de: 'Keine aktiven Wiederholungsaufgaben gefunden!',
+        uk: 'Активних завдань для повторення не знайдено!'
+    },
+    today: {
+        en: 'Today',
+        de: 'Heute',
+        uk: 'Сьогодні'
+    },
+    date: {
+        en: 'Date',
+        de: 'Datum',
+        uk: 'Дата'
+    },
+    numberOfWords: {
+        en: 'Number of words',
+        de: 'Anzahl der Wörter',
+        uk: 'Кількість слів'
+    },
+    repeat: {
+        en: 'Repeat',
+        de: 'Wiederholen',
+        uk: 'Повторити'
+    }
+};
+
+function getCalendarText(key) {
+    const lang = getCurrentLang();
+    return CALENDAR_LOCALIZATION[key]?.[lang] || CALENDAR_LOCALIZATION[key]?.en || '';
+}
+
 // Отримати сьогоднішню дату у форматі 'YYYY-MM-DD'
 function getTodayString() {
     const today = new Date();
@@ -62,11 +119,11 @@ function cleanDateStr(dateStr) {
     return dateStr.split('T')[0];
 }
 
-// Форматування дати: якщо сьогодні — "Today", інакше 'DD.MM.YYYY'
+// Форматування дати: якщо сьогодні — переклад "Today", інакше 'DD.MM.YYYY'
 function formatDate(dateStr, todayStr) {
     if (!dateStr) return '';
     if (dateStr === todayStr) {
-        return '<span data-i18n="calendar.today">Today</span>';
+        return getCalendarText('today');
     }
     const [year, month, day] = dateStr.split('-');
     return `${day}.${month}.${year}`;
@@ -87,7 +144,7 @@ export async function initCalendar(user) {
     const calendarContainer = document.querySelector('.calendar__date-group');
     if (!calendarContainer) return;
 
-    calendarContainer.innerHTML = '<p class="loading-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.loading-calendar-schedule">Loading calendar schedule...</p>';
+    calendarContainer.innerHTML = `<p class="loading-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('loading')}</p>`;
 
     try {
         if (!user) return;
@@ -96,7 +153,7 @@ export async function initCalendar(user) {
         const docSnap = await getDoc(userDocRef);
 
         if (!docSnap.exists()) {
-            calendarContainer.innerHTML = '<p class="empty-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.no-data-found">No data found.</p>';
+            calendarContainer.innerHTML = `<p class="empty-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('noData')}</p>`;
             return;
         }
 
@@ -151,7 +208,7 @@ export async function initCalendar(user) {
 
     } catch (error) {
         console.error('Error loading calendar data:', error);
-        calendarContainer.innerHTML = `<p class="error-text" style="color: red; text-align: center; width: 100%;"><span data-i18n="calendar.failed-to-load-calendar">Failed to load calendar</span>: ${error.message}</p>`;
+        calendarContainer.innerHTML = `<p class="error-text" style="color: red; text-align: center; width: 100%;">${getCalendarText('failedToLoad')}: ${error.message}</p>`;
     }
 }
 
@@ -162,7 +219,7 @@ function renderCalendarCards(items) {
     calendarContainer.innerHTML = '';
 
     if (items.length === 0) {
-        calendarContainer.innerHTML = '<p class="empty-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.no-oactive-repetition-tasks-found">No active repetition tasks found!</p>';
+        calendarContainer.innerHTML = `<p class="empty-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('noTasks')}</p>`;
         return;
     }
 
@@ -171,13 +228,13 @@ function renderCalendarCards(items) {
         elementDiv.className = 'calendar__element';
 
         elementDiv.innerHTML = `
-            <p class="calendar__element-date"><span data-i18n="calendar.date">Date</span>: <span class="calendar__element-date-number ${item.dateClass}">${item.formattedDate}</span></p>
+            <p class="calendar__element-date">${getCalendarText('date')}: <span class="calendar__element-date-number ${item.dateClass}">${item.formattedDate}</span></p>
             <div class="calendar__element-language-block">
                 <img src="${item.flagSrc}" alt="${item.langName} Flag" class="calendar__element-language-icon">
                 <p class="calendar__element-language-name">${item.langName}</p>
             </div>
-            <p class="calendar__element-words"><span data-i18n="calendar.number-of-words">Number of words</span>: <span class="calendar__element-number">${item.wordsCount}</span></p>
-            <a href="./training-center.html?lang=${item.langCode}" class="calendar__element-repeat" data-i18n="calendar.repeat">Repeat</a>
+            <p class="calendar__element-words">${getCalendarText('numberOfWords')}: <span class="calendar__element-number">${item.wordsCount}</span></p>
+            <a href="./training-center.html?lang=${item.langCode}" class="calendar__element-repeat">${getCalendarText('repeat')}</a>
         `;
 
         calendarContainer.appendChild(elementDiv);
