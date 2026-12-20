@@ -207,11 +207,11 @@
       });
     }
   }
-})({"gwFM2":[function(require,module,exports,__globalThis) {
+})({"aNdOE":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 57683;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -724,6 +724,13 @@ parcelHelpers.defineInteropFlag(exports);
 // ============================================================================
 parcelHelpers.export(exports, "populateLanguageList", ()=>populateLanguageList);
 parcelHelpers.export(exports, "populateAddLanguageList", ()=>populateAddLanguageList);
+parcelHelpers.export(exports, "loadUserLanguages", ()=>loadUserLanguages);
+parcelHelpers.export(exports, "saveLanguageToFirestore", ()=>saveLanguageToFirestore);
+// ============================================================================
+// 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI)
+// ============================================================================
+parcelHelpers.export(exports, "getFlagUrl", ()=>getFlagUrl);
+parcelHelpers.export(exports, "renderUserLanguages", ()=>renderUserLanguages);
 var _firebaseJs = require("./firebase.js");
 var _auth = require("firebase/auth");
 var _firestore = require("firebase/firestore");
@@ -737,6 +744,10 @@ let cancelEditBtn;
 let selectedAvatarURL = '';
 let isRedirecting = false;
 let currentUserLanguages = [];
+function getCurrentLangShort() {
+    const rawLang = localStorage.getItem('lingoiq_lang') || 'en';
+    return rawLang.substring(0, 2).toLowerCase();
+}
 // ============================================================================
 // 2. ІНІЦІАЛІЗАЦІЯ СТОРІНКИ ТА ПЕРЕВІРКА СЕСІЇ
 // ============================================================================
@@ -766,23 +777,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
         await (0, _calendarJs.initCalendar)(user);
     });
 });
-// Modal
-const iconMenu = document.querySelector('.menu-icon');
-if (iconMenu) {
-    const menuBody = document.querySelector('.menu-body');
-    const selectedOption1 = document.getElementById('selected-option-1');
-    const selectedOption2 = document.getElementById('selected-option-2');
-    const selectedOption3 = document.getElementById('selected-option-3');
-    function closeMenu() {
-        document.body.classList.toggle('_lock');
-        iconMenu.classList.toggle('_active');
-        menuBody.classList.toggle('_active');
-    }
-    iconMenu.addEventListener("click", closeMenu);
-    selectedOption1.addEventListener("click", closeMenu);
-    selectedOption2.addEventListener("click", closeMenu);
-    selectedOption3.addEventListener("click", closeMenu);
-}
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ТА ЛОГІКА ФОРМ
 // ============================================================================
@@ -822,16 +816,16 @@ async function handleFormSubmit(e) {
     const submitBtn = document.getElementById('edit-user-info-btn');
     const newUsername = document.getElementById('username-edit')?.value.trim();
     const newNativeLang = document.getElementById('native-lang-input')?.value.trim();
+    const currentLang = getCurrentLangShort();
     try {
         if (submitBtn) {
             submitBtn.disabled = true;
-            const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
             const savingTexts = {
                 en: 'Saving...',
                 de: 'Wird gespeichert...',
                 uk: "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043D\u044F..."
             };
-            submitBtn.textContent = savingTexts[currentLang] || savingTexts['en'];
+            submitBtn.textContent = savingTexts[currentLang] || savingTexts.en;
         }
         const firestoreUpdates = {};
         if (newUsername) firestoreUpdates.displayName = newUsername;
@@ -844,23 +838,21 @@ async function handleFormSubmit(e) {
         showUserSection();
     } catch (error) {
         console.error("\u041F\u043E\u043C\u0438\u043B\u043A\u0430 \u0437\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043D\u044F:", error);
-        const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
         const alerts = {
             en: 'Failed to save changes.',
             de: "\xc4nderungen konnten nicht gespeichert werden.",
             uk: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0431\u0435\u0440\u0435\u0433\u0442\u0438 \u0437\u043C\u0456\u043D\u0438."
         };
-        alert(alerts[currentLang] || alerts['en']);
+        alert(alerts[currentLang] || alerts.en);
     } finally{
         if (submitBtn) {
             submitBtn.disabled = false;
-            const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
             const saveTexts = {
                 en: 'Save',
-                de: 'Gespeichert',
-                uk: "\u0417\u0431\u0435\u0440\u0435\u0436\u0435\u043D\u043E"
+                de: 'Speichern',
+                uk: "\u0417\u0431\u0435\u0440\u0435\u0433\u0442\u0438"
             };
-            submitBtn.textContent = saveTexts[currentLang] || saveTexts['en'];
+            submitBtn.textContent = saveTexts[currentLang] || saveTexts.en;
         }
     }
 }
@@ -946,7 +938,7 @@ function getSelectedLanguageCode() {
 }
 async function loadUserLanguages(userId) {
     try {
-        const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), "users", userId);
+        const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), 'users', userId);
         const userSnap = await (0, _firestore.getDoc)(userDocRef);
         return userSnap.exists() ? userSnap.data().languages || [] : [];
     } catch (error) {
@@ -955,7 +947,7 @@ async function loadUserLanguages(userId) {
     }
 }
 async function saveLanguageToFirestore(userId, langCode) {
-    const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), "users", userId);
+    const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), 'users', userId);
     await (0, _firestore.updateDoc)(userDocRef, {
         languages: (0, _firestore.arrayUnion)({
             code: langCode,
@@ -963,9 +955,6 @@ async function saveLanguageToFirestore(userId, langCode) {
         })
     });
 }
-// ============================================================================
-// 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI)
-// ============================================================================
 function getFlagUrl(langCode) {
     const lower = langCode.toLowerCase();
     const flagMap = {
@@ -1028,8 +1017,7 @@ function initYourLanguagesLogic() {
         e.preventDefault();
         const langCode = getSelectedLanguageCode();
         const user = (0, _firebaseJs.auth).currentUser;
-        // Поточна мова інтерфейсу для alert
-        const currentLang = localStorage.getItem('lingoiq_lang') || 'en';
+        const currentLang = getCurrentLangShort();
         const alerts = {
             selectLanguage: {
                 en: 'Please select a language from the list!',
@@ -1073,7 +1061,7 @@ function initYourLanguagesLogic() {
             renderUserLanguages(currentUserLanguages);
             form.classList.add('disable');
             if (addBtn) addBtn.classList.remove('disable');
-            input.value = '';
+            if (input) input.value = '';
         } catch (error) {
             console.error('Save language error:', error);
             alert(alerts.saveError[currentLang] || alerts.saveError.en);
@@ -1092,6 +1080,10 @@ parcelHelpers.defineInteropFlag(exports);
 // ============================================================================
 parcelHelpers.export(exports, "initHeader", ()=>initHeader);
 // ============================================================================
+// БУРГЕР-МЕНЮ (БЕЗПЕЧНА ІНІЦІАЛІЗАЦІЯ ДЛЯ ВСІХ СТОРІНОК)
+// ============================================================================
+parcelHelpers.export(exports, "initBurgerMenu", ()=>initBurgerMenu);
+// ============================================================================
 // 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI) ДЛЯ ХЕДЕРА
 // ============================================================================
 parcelHelpers.export(exports, "loadHeaderUserData", ()=>loadHeaderUserData);
@@ -1102,6 +1094,7 @@ var _raccoon1Jpeg = require("url:../img/avatars/raccoon-1.jpeg");
 var _raccoon1JpegDefault = parcelHelpers.interopDefault(_raccoon1Jpeg);
 let selectedAvatarURL = '';
 function initHeader() {
+    initBurgerMenu();
     const userInfoPopup = document.querySelector('.user-info');
     const closePopupBtn = document.querySelector('.user-info__button-close');
     const userMenuTrigger = document.querySelector('.header__username-settings') || document.querySelector('.header__username');
@@ -1184,6 +1177,23 @@ function initHeader() {
             }
         }
     });
+}
+function initBurgerMenu() {
+    const iconMenu = document.querySelector('.menu-icon');
+    if (!iconMenu) return;
+    const menuBody = document.querySelector('.menu-body');
+    const selectedOption1 = document.getElementById('selected-option-1');
+    const selectedOption2 = document.getElementById('selected-option-2');
+    const selectedOption3 = document.getElementById('selected-option-3');
+    function toggleMenu() {
+        document.body.classList.toggle('_lock');
+        iconMenu.classList.toggle('_active');
+        if (menuBody) menuBody.classList.toggle('_active');
+    }
+    iconMenu.addEventListener('click', toggleMenu);
+    if (selectedOption1) selectedOption1.addEventListener('click', toggleMenu);
+    if (selectedOption2) selectedOption2.addEventListener('click', toggleMenu);
+    if (selectedOption3) selectedOption3.addEventListener('click', toggleMenu);
 }
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ГЕНЕРАЦІЇ СПИСКІВ МОВ
@@ -1385,6 +1395,59 @@ const LANGUAGE_NAMES = {
     nl: 'Nederlands',
     sv: 'Svenska'
 };
+// ============================================================================
+// СИСТЕМА ЛОКАЛІЗАЦІЇ (LINGOIQ_LANG)
+// ============================================================================
+function getCurrentLang() {
+    const rawLang = localStorage.getItem('lingoiq_lang') || 'en';
+    return rawLang.substring(0, 2).toLowerCase();
+}
+const CALENDAR_LOCALIZATION = {
+    loading: {
+        en: 'Loading calendar schedule...',
+        de: 'Kalenderplan wird geladen...',
+        uk: "\u0417\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0440\u043E\u0437\u043A\u043B\u0430\u0434\u0443 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440\u044F..."
+    },
+    noData: {
+        en: 'No data found.',
+        de: 'Keine Daten gefunden.',
+        uk: "\u0414\u0430\u043D\u0438\u0445 \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E."
+    },
+    failedToLoad: {
+        en: 'Failed to load calendar',
+        de: 'Kalender konnte nicht geladen werden',
+        uk: "\u041D\u0435 \u0432\u0434\u0430\u043B\u043E\u0441\u044F \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0438\u0442\u0438 \u043A\u0430\u043B\u0435\u043D\u0434\u0430\u0440"
+    },
+    noTasks: {
+        en: 'No active repetition tasks found!',
+        de: 'Keine aktiven Wiederholungsaufgaben gefunden!',
+        uk: "\u0410\u043A\u0442\u0438\u0432\u043D\u0438\u0445 \u0437\u0430\u0432\u0434\u0430\u043D\u044C \u0434\u043B\u044F \u043F\u043E\u0432\u0442\u043E\u0440\u0435\u043D\u043D\u044F \u043D\u0435 \u0437\u043D\u0430\u0439\u0434\u0435\u043D\u043E!"
+    },
+    today: {
+        en: 'Today',
+        de: 'Heute',
+        uk: "\u0421\u044C\u043E\u0433\u043E\u0434\u043D\u0456"
+    },
+    date: {
+        en: 'Date',
+        de: 'Datum',
+        uk: "\u0414\u0430\u0442\u0430"
+    },
+    numberOfWords: {
+        en: 'Number of words',
+        de: "Anzahl der W\xf6rter",
+        uk: "\u041A\u0456\u043B\u044C\u043A\u0456\u0441\u0442\u044C \u0441\u043B\u0456\u0432"
+    },
+    repeat: {
+        en: 'Repeat',
+        de: 'Wiederholen',
+        uk: "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0438"
+    }
+};
+function getCalendarText(key) {
+    const lang = getCurrentLang();
+    return CALENDAR_LOCALIZATION[key]?.[lang] || CALENDAR_LOCALIZATION[key]?.en || '';
+}
 // Отримати сьогоднішню дату у форматі 'YYYY-MM-DD'
 function getTodayString() {
     const today = new Date();
@@ -1398,10 +1461,10 @@ function cleanDateStr(dateStr) {
     if (!dateStr) return '';
     return dateStr.split('T')[0];
 }
-// Форматування дати: якщо сьогодні — "Today", інакше 'DD.MM.YYYY'
+// Форматування дати: якщо сьогодні — переклад "Today", інакше 'DD.MM.YYYY'
 function formatDate(dateStr, todayStr) {
     if (!dateStr) return '';
-    if (dateStr === todayStr) return '<span data-i18n="calendar.today">Today</span>';
+    if (dateStr === todayStr) return getCalendarText('today');
     const [year, month, day] = dateStr.split('-');
     return `${day}.${month}.${year}`;
 }
@@ -1414,13 +1477,13 @@ function getDateClass(dateStr, todayStr) {
 async function initCalendar(user) {
     const calendarContainer = document.querySelector('.calendar__date-group');
     if (!calendarContainer) return;
-    calendarContainer.innerHTML = '<p class="loading-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.loading-calendar-schedule">Loading calendar schedule...</p>';
+    calendarContainer.innerHTML = `<p class="loading-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('loading')}</p>`;
     try {
         if (!user) return;
         const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), 'users', user.uid);
         const docSnap = await (0, _firestore.getDoc)(userDocRef);
         if (!docSnap.exists()) {
-            calendarContainer.innerHTML = '<p class="empty-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.no-data-found">No data found.</p>';
+            calendarContainer.innerHTML = `<p class="empty-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('noData')}</p>`;
             return;
         }
         const userData = docSnap.data();
@@ -1461,7 +1524,7 @@ async function initCalendar(user) {
         renderCalendarCards(calendarItems);
     } catch (error) {
         console.error('Error loading calendar data:', error);
-        calendarContainer.innerHTML = `<p class="error-text" style="color: red; text-align: center; width: 100%;"><span data-i18n="calendar.failed-to-load-calendar">Failed to load calendar</span>: ${error.message}</p>`;
+        calendarContainer.innerHTML = `<p class="error-text" style="color: red; text-align: center; width: 100%;">${getCalendarText('failedToLoad')}: ${error.message}</p>`;
     }
 }
 function renderCalendarCards(items) {
@@ -1469,25 +1532,25 @@ function renderCalendarCards(items) {
     if (!calendarContainer) return;
     calendarContainer.innerHTML = '';
     if (items.length === 0) {
-        calendarContainer.innerHTML = '<p class="empty-text" style="color: white; text-align: center; width: 100%;" data-i18n="calendar.no-oactive-repetition-tasks-found">No active repetition tasks found!</p>';
+        calendarContainer.innerHTML = `<p class="empty-text" style="color: white; text-align: center; width: 100%;">${getCalendarText('noTasks')}</p>`;
         return;
     }
     items.forEach((item)=>{
         const elementDiv = document.createElement('div');
         elementDiv.className = 'calendar__element';
         elementDiv.innerHTML = `
-            <p class="calendar__element-date"><span data-i18n="calendar.date">Date</span>: <span class="calendar__element-date-number ${item.dateClass}">${item.formattedDate}</span></p>
+            <p class="calendar__element-date">${getCalendarText('date')}: <span class="calendar__element-date-number ${item.dateClass}">${item.formattedDate}</span></p>
             <div class="calendar__element-language-block">
                 <img src="${item.flagSrc}" alt="${item.langName} Flag" class="calendar__element-language-icon">
                 <p class="calendar__element-language-name">${item.langName}</p>
             </div>
-            <p class="calendar__element-words"><span data-i18n="calendar.number-of-words">Number of words</span>: <span class="calendar__element-number">${item.wordsCount}</span></p>
-            <a href="./training-center.html?lang=${item.langCode}" class="calendar__element-repeat" data-i18n="calendar.repeat">Repeat</a>
+            <p class="calendar__element-words">${getCalendarText('numberOfWords')}: <span class="calendar__element-number">${item.wordsCount}</span></p>
+            <a href="./training-center.html?lang=${item.langCode}" class="calendar__element-repeat">${getCalendarText('repeat')}</a>
         `;
         calendarContainer.appendChild(elementDiv);
     });
 }
 
-},{"./firebase.js":"8uCPj","firebase/firestore":"3RBs1","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["gwFM2","1noC9"], "1noC9", "parcelRequiree231", {}, "./", "/")
+},{"./firebase.js":"8uCPj","firebase/firestore":"3RBs1","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["aNdOE","1noC9"], "1noC9", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=userpage.9a0f6411.js.map

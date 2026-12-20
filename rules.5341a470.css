@@ -76,7 +76,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 50px;
+  gap: 30px;
   width: 100%;
   padding: 20px 0;
   display: flex;
@@ -195,7 +195,7 @@
   justify-content: center;
   align-items: center;
   gap: 50px;
-  width: 1050px;
+  width: fit-content;
   font-family: Squada One, sans-serif;
   font-size: 30px;
   font-weight: 400;
@@ -446,5 +446,157 @@
 .rule-section__popup-close-img {
   width: 40px;
   height: 40px;
+}
+
+@media (width <= 1231px) {
+  .rules__title {
+    font-size: 80px;
+  }
+
+  .rule-section__title-group {
+    gap: 30px;
+  }
+
+  .rule-section__icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .rule-section__title {
+    font-size: 80px;
+  }
+
+  .rule-search-box__label {
+    width: 270px;
+    height: 30px;
+  }
+
+  .rule-section__form-notes, .rule-item__image-group, .rule-item__paragrf {
+    width: 250px;
+  }
+
+  .rule-section__popup {
+    gap: 30px;
+  }
+
+  .rule-section__popup-img {
+    width: 700px;
+    height: 700px;
+  }
+}
+
+@media (width <= 991px) {
+  .rules__icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .rules__title {
+    font-size: 60px;
+  }
+
+  .rules-group__rules-box {
+    gap: 30px;
+  }
+
+  .rules-group__rules-element {
+    width: 200px;
+    height: 200px;
+  }
+
+  .rules-group__rules-icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .rules-group__rules-title {
+    width: 180px;
+    font-size: 25px;
+  }
+
+  .rule-section__title-group {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .rule-section__icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .rule-section__title {
+    font-size: 60px;
+  }
+
+  .rule-search-box__label {
+    width: 270px;
+    height: 30px;
+  }
+
+  .rule-section__form-notes, .rule-item__image-group {
+    width: 200px;
+  }
+
+  .rule-section__form-input {
+    width: 150px;
+  }
+
+  .rule-item__paragrf {
+    width: 200px;
+  }
+
+  .rule-section__popup-img {
+    width: 600px;
+    height: 600px;
+  }
+}
+
+@media (width <= 751px) {
+  .rules__icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .rules__title {
+    font-size: 50px;
+  }
+
+  .rules-group__rules-element {
+    width: 180px;
+    height: 180px;
+  }
+
+  .rules-group__rules-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .rules-group__rules-title {
+    width: 160px;
+    font-size: 20px;
+  }
+
+  .rule-section__icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .rule-section__title {
+    font-size: 50px;
+  }
+
+  .rule-search-box__label {
+    width: 200px;
+  }
+
+  .rule-section__form-notes {
+    resize: vertical;
+    max-width: 200px;
+  }
+
+  .rule-section__popup-img {
+    width: 290px;
+    height: 290px;
+  }
 }
 /*# sourceMappingURL=rules.5341a470.css.map */

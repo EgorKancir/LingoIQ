@@ -61,4 +61,40 @@
   font-weight: 700;
   line-height: normal;
 }
+
+@media (width <= 1231px) {
+  .statistic__title {
+    font-size: 80px;
+  }
+}
+
+@media (width <= 991px) {
+  .statistic__icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .statistic__title {
+    font-size: 60px;
+  }
+}
+
+@media (width <= 751px) {
+  .statistic__icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .statistic__title {
+    font-size: 50px;
+  }
+
+  .statistic-group__element-title {
+    font-size: 25px;
+  }
+
+  .statistic-group__data {
+    font-size: 20px;
+  }
+}
 /*# sourceMappingURL=statistic.fd507514.css.map */

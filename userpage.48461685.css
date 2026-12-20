@@ -75,6 +75,7 @@
 .user-info__language, .user-info__days-learning {
   letter-spacing: 0;
   color: #000;
+  text-align: center;
   font-family: Inter, sans-serif;
   font-size: 20px;
   font-weight: 400;
@@ -575,16 +576,25 @@
 .websites__link {
   letter-spacing: 0;
   text-align: center;
-  color: #0085ea;
+  color: #fff;
+  box-sizing: border-box;
+  border: 4px solid #fff;
+  border-radius: 13px;
+  justify-content: center;
+  align-items: center;
+  height: 30px;
+  padding: 0 5px;
   font-family: Audiowide, sans-serif;
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
   line-height: normal;
+  display: flex;
 }
 
 .websites__link:hover {
-  color: #7e7eff;
+  color: #000;
+  background-color: #fff;
   transform: scale(1.03);
 }
 

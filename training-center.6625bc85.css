@@ -89,9 +89,8 @@
   justify-content: center;
   align-items: center;
   gap: 40px;
-  width: 1200px;
+  width: 100%;
   margin: 50px auto 0;
-  padding: 0 15px;
   display: flex;
   position: relative;
 }
@@ -103,7 +102,7 @@
   font-weight: 800;
   position: absolute;
   top: -25px;
-  left: 0;
+  left: 20px;
 }
 
 .training-console__back-btn:hover {
@@ -152,7 +151,7 @@
   justify-content: center;
   align-items: center;
   gap: 20px;
-  padding: 20px 30px;
+  padding: 20px;
   display: flex;
 }
 
@@ -168,6 +167,7 @@
 
 .training-console__translation-word {
   letter-spacing: 0;
+  text-align: center;
   font-family: Inter, sans-serif;
   font-size: 25px;
   font-weight: 800;
@@ -182,8 +182,8 @@
   align-items: center;
   gap: 40px;
   width: 100%;
-  height: 400px;
   margin-top: 20px;
+  padding: 40px 0;
   display: flex;
 }
 
@@ -223,5 +223,121 @@
 
 .training-console__btn--unknown {
   background: #c5000080;
+}
+
+@media (width <= 1231px) {
+  .training-center__icon {
+    width: 120px;
+    height: 120px;
+  }
+
+  .training-center__title {
+    font-size: 80px;
+  }
+
+  .training-console {
+    background-position: left -240px bottom 50%, right -200px bottom 70%, center;
+    background-size: 600px 550px, 600px 550px, cover;
+  }
+
+  .training-console__info {
+    gap: 30px;
+  }
+
+  .training-console__translation-cover-img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .training-console__buttons-group {
+    gap: 30px;
+    padding: 30px 0;
+  }
+}
+
+@media (width <= 991px) {
+  .training-center__icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .training-center__title {
+    font-size: 60px;
+  }
+
+  .training-block {
+    width: 200px;
+    height: 200px;
+  }
+
+  .training-block__icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .training-console {
+    background-position: left -340px bottom 50%, right -300px bottom 70%, center;
+    background-size: 600px 550px, 600px 550px, cover;
+  }
+
+  .training-console__main-word {
+    font-size: 60px;
+  }
+
+  .training-console__translation-cover-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .training-console__buttons-group {
+    gap: 25px;
+    padding: 25px 0;
+  }
+
+  .training-console__btn {
+    font-size: 25px;
+  }
+}
+
+@media (width <= 751px) {
+  .training-center__icon {
+    width: 90px;
+    height: 90px;
+  }
+
+  .training-center__title {
+    font-size: 50px;
+  }
+
+  .training-block {
+    width: 180px;
+    height: 180px;
+  }
+
+  .training-block__icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .training-console {
+    background-position: left -150px bottom 50%, right -150px bottom 70%, center;
+    background-size: 300px 250px, 300px 250px, cover;
+  }
+
+  .training-console__main-word {
+    max-width: 250px;
+    padding: 15px 10px;
+    font-size: 40px;
+  }
+
+  .training-console__translation-element {
+    max-width: 250px;
+    padding: 15px 10px;
+  }
+
+  .training-console__translation-cover-img {
+    width: 50px;
+    height: 50px;
+  }
 }
 /*# sourceMappingURL=training-center.6625bc85.css.map */

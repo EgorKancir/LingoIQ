@@ -207,11 +207,11 @@
       });
     }
   }
-})({"2T3Fi":[function(require,module,exports,__globalThis) {
+})({"5X2cz":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 57683;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -817,6 +817,10 @@ parcelHelpers.defineInteropFlag(exports);
 // ============================================================================
 parcelHelpers.export(exports, "initHeader", ()=>initHeader);
 // ============================================================================
+// БУРГЕР-МЕНЮ (БЕЗПЕЧНА ІНІЦІАЛІЗАЦІЯ ДЛЯ ВСІХ СТОРІНОК)
+// ============================================================================
+parcelHelpers.export(exports, "initBurgerMenu", ()=>initBurgerMenu);
+// ============================================================================
 // 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI) ДЛЯ ХЕДЕРА
 // ============================================================================
 parcelHelpers.export(exports, "loadHeaderUserData", ()=>loadHeaderUserData);
@@ -827,6 +831,7 @@ var _raccoon1Jpeg = require("url:../img/avatars/raccoon-1.jpeg");
 var _raccoon1JpegDefault = parcelHelpers.interopDefault(_raccoon1Jpeg);
 let selectedAvatarURL = '';
 function initHeader() {
+    initBurgerMenu();
     const userInfoPopup = document.querySelector('.user-info');
     const closePopupBtn = document.querySelector('.user-info__button-close');
     const userMenuTrigger = document.querySelector('.header__username-settings') || document.querySelector('.header__username');
@@ -909,6 +914,23 @@ function initHeader() {
             }
         }
     });
+}
+function initBurgerMenu() {
+    const iconMenu = document.querySelector('.menu-icon');
+    if (!iconMenu) return;
+    const menuBody = document.querySelector('.menu-body');
+    const selectedOption1 = document.getElementById('selected-option-1');
+    const selectedOption2 = document.getElementById('selected-option-2');
+    const selectedOption3 = document.getElementById('selected-option-3');
+    function toggleMenu() {
+        document.body.classList.toggle('_lock');
+        iconMenu.classList.toggle('_active');
+        if (menuBody) menuBody.classList.toggle('_active');
+    }
+    iconMenu.addEventListener('click', toggleMenu);
+    if (selectedOption1) selectedOption1.addEventListener('click', toggleMenu);
+    if (selectedOption2) selectedOption2.addEventListener('click', toggleMenu);
+    if (selectedOption3) selectedOption3.addEventListener('click', toggleMenu);
 }
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ГЕНЕРАЦІЇ СПИСКІВ МОВ
@@ -1105,6 +1127,6 @@ function updateFlagAndLinksByUrl() {
     });
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["2T3Fi","fjW78"], "fjW78", "parcelRequiree231", {}, "./", "/")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["5X2cz","fjW78"], "fjW78", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=statistic.a02bea77.js.map

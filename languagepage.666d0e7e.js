@@ -207,11 +207,11 @@
       });
     }
   }
-})({"kp0OK":[function(require,module,exports,__globalThis) {
+})({"lu94s":[function(require,module,exports,__globalThis) {
 var global = arguments[3];
 var HMR_HOST = null;
 var HMR_PORT = null;
-var HMR_SERVER_PORT = 57683;
+var HMR_SERVER_PORT = 1234;
 var HMR_SECURE = false;
 var HMR_ENV_HASH = "439701173a9199ea";
 var HMR_USE_SSE = false;
@@ -715,24 +715,33 @@ function hmrAccept(bundle /*: ParcelRequire */ , id /*: string */ ) {
 
 },{}],"8WFLb":[function(require,module,exports,__globalThis) {
 // ============================================================================
-// 1. ІМПОРТ ЗАЛЕЖНОСТЕЙ ТА МОДУЛІВ[cite: 3]
+// 1. ІМПОРТ ЗАЛЕЖНОСТЕЙ ТА МОДУЛІВ
 // ============================================================================
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 // ============================================================================
-// 5. ДОПОМІЖНІ ФУНКЦІЇ (Векторні SVG прапори через flagcdn, Назва, Навігація)[cite: 3]
+// 3. ЗАВАНТАЖЕННЯ ДАНИХ ДЛЯ КОНКРЕТНОЇ МОВИ З FIRESTORE
+// ============================================================================
+parcelHelpers.export(exports, "loadLanguageSpecificData", ()=>loadLanguageSpecificData);
+// ============================================================================
+// 4. РОБОТА ЗІ СЛОВНИКОМ ТА ГРАФІКОМ ПРОГРЕСУ
+// ============================================================================
+parcelHelpers.export(exports, "updateDictionaryStats", ()=>updateDictionaryStats);
+// ============================================================================
+// 5. ДОПОМІЖНІ ФУНКЦІЇ (Векторні SVG прапори через flagcdn, Назва, Навігація)
 // ============================================================================
 parcelHelpers.export(exports, "initLanguageDataUI", ()=>initLanguageDataUI);
+parcelHelpers.export(exports, "updateNavigationLinks", ()=>updateNavigationLinks);
 var _firebaseJs = require("./firebase.js");
 var _auth = require("firebase/auth");
 var _firestore = require("firebase/firestore");
 var _headerJs = require("./header.js");
 var _i18NJs = require("./i18n.js");
-// Отримуємо код мови з URL (наприклад: languagepage.html?lang=de)[cite: 3]
+// Отримуємо код мови з URL (наприклад: languagepage.html?lang=de)
 const urlParams = new URLSearchParams(window.location.search);
 const currentLangCode = urlParams.get('lang');
 // ============================================================================
-// 2. ІНІЦІАЛІЗАЦІЯ СТОРІНКИ[cite: 3]
+// 2. ІНІЦІАЛІЗАЦІЯ СТОРІНКИ
 // ============================================================================
 document.addEventListener('DOMContentLoaded', ()=>{
     if (!currentLangCode) {
@@ -750,9 +759,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
         } else window.location.href = './index.html';
     });
 });
-// ============================================================================
-// 3. ЗАВАНТАЖЕННЯ ДАНИХ ДЛЯ КОНКРЕТНОЇ МОВИ З FIRESTORE[cite: 3]
-// ============================================================================
 async function loadLanguageSpecificData(userId, langCode) {
     try {
         const userDocRef = (0, _firestore.doc)((0, _firebaseJs.db), 'users', userId);
@@ -761,7 +767,7 @@ async function loadLanguageSpecificData(userId, langCode) {
         const userData = userSnap.data();
         const languages = userData.languages || [];
         const currentLangObj = languages.find((lang)=>lang.code.toLowerCase() === langCode.toLowerCase());
-        // Підрахунок кількості днів вивчення мови від дати `addedAt`[cite: 3]
+        // Підрахунок кількості днів вивчення мови від дати `addedAt`
         let daysLearning = 0;
         if (currentLangObj && currentLangObj.addedAt) {
             const addedDate = new Date(currentLangObj.addedAt);
@@ -773,30 +779,21 @@ async function loadLanguageSpecificData(userId, langCode) {
         }
         const daysElement = document.getElementById('languageDaysLearning');
         if (daysElement) daysElement.textContent = daysLearning;
-        // Оновлення слів та графіків[cite: 3]
+        // Оновлення слів та графіків
         updateDictionaryStats(currentLangObj);
     } catch (error) {
         console.error("\u041F\u043E\u043C\u0438\u043B\u043A\u0430 \u0437\u0430\u0432\u0430\u043D\u0442\u0430\u0436\u0435\u043D\u043D\u044F \u0441\u043F\u0435\u0446\u0438\u0444\u0456\u0447\u043D\u0438\u0445 \u0434\u0430\u043D\u0438\u0445 \u043C\u043E\u0432\u0438:", error);
     }
 }
-// ============================================================================
-// 4. РОБОТА ЗІ СЛОВНИКОМ ТА ГРАФІКОМ ПРОГРЕСУ
-// ============================================================================
 function updateDictionaryStats(langObj) {
-    // Отримуємо масив словника для цієї мови (якщо його немає, то порожній масив)
     const glossaryArray = langObj?.glossary || [];
-    // 1. Загальна кількість слів у словнику
     const totalWordsCount = glossaryArray.length;
     const wordsElement = document.getElementById('languageWordsCount');
     if (wordsElement) wordsElement.textContent = totalWordsCount;
-    // 2. Рахуємо кількість слів зі статусом 'Studied' (вивчені)
     const studiedWordsCount = glossaryArray.filter((item)=>item.status === 'Studied').length;
-    // 3. Рахуємо відсоток вивчених від загальної кількості (захист від ділення на нуль)
     const progressPercent = totalWordsCount > 0 ? Math.round(studiedWordsCount / totalWordsCount * 100) : 0;
-    // Виводимо відсоток текстом
     const progressPercentElement = document.getElementById('languageProgressPercent');
     if (progressPercentElement) progressPercentElement.textContent = `${progressPercent}%`;
-    // 4. Оновлюємо ширину графіка-шкали (мінімум 10%, навіть якщо прогрес 0%)
     const graphBlock = document.querySelector('.progress__graph-block');
     if (graphBlock) {
         const displayWidth = Math.max(progressPercent, 10);
@@ -806,7 +803,6 @@ function updateDictionaryStats(langObj) {
 function initLanguageDataUI(langCode) {
     const lowerCode = langCode.toLowerCase();
     const upperCode = langCode.toUpperCase();
-    // Словник виключень для мов, чиї коди відрізняються від кодів країн на FlagCDN
     const flagMap = {
         en: 'gb',
         uk: 'ua',
@@ -815,16 +811,14 @@ function initLanguageDataUI(langCode) {
         sv: 'se',
         el: 'gr',
         cs: 'cz',
-        et: 'ee' // Естонська -> Естонія
+        et: 'ee'
     };
     const countryCode = (flagMap[lowerCode] || lowerCode).toLowerCase();
-    // Встановлюємо векторне SVG-зображення прапорця через flagcdn.com для ідеальної чіткості[cite: 3]
     const flagImg = document.querySelector('.languge-falg');
     if (flagImg) {
         flagImg.src = `https://flagcdn.com/${countryCode}.svg`;
         flagImg.alt = `${upperCode} Flag`;
     }
-    // Локалізована повна назва мови[cite: 3]
     const displayNames = new Intl.DisplayNames([
         'en',
         'uk',
@@ -836,7 +830,6 @@ function initLanguageDataUI(langCode) {
     const titleElement = document.querySelector('.language-name');
     if (titleElement) titleElement.textContent = fullLangName;
 }
-// Динамічне оновлення шляхів для всіх посилань у блоці навігації[cite: 3]
 function updateNavigationLinks(langCode) {
     const navLinks = document.querySelectorAll('.web-navigation__page-link');
     navLinks.forEach((link)=>{
@@ -859,6 +852,10 @@ parcelHelpers.defineInteropFlag(exports);
 // ============================================================================
 parcelHelpers.export(exports, "initHeader", ()=>initHeader);
 // ============================================================================
+// БУРГЕР-МЕНЮ (БЕЗПЕЧНА ІНІЦІАЛІЗАЦІЯ ДЛЯ ВСІХ СТОРІНОК)
+// ============================================================================
+parcelHelpers.export(exports, "initBurgerMenu", ()=>initBurgerMenu);
+// ============================================================================
 // 5. ФУНКЦІЇ РЕНДЕРИНГУ ДАНИХ (UI) ДЛЯ ХЕДЕРА
 // ============================================================================
 parcelHelpers.export(exports, "loadHeaderUserData", ()=>loadHeaderUserData);
@@ -869,6 +866,7 @@ var _raccoon1Jpeg = require("url:../img/avatars/raccoon-1.jpeg");
 var _raccoon1JpegDefault = parcelHelpers.interopDefault(_raccoon1Jpeg);
 let selectedAvatarURL = '';
 function initHeader() {
+    initBurgerMenu();
     const userInfoPopup = document.querySelector('.user-info');
     const closePopupBtn = document.querySelector('.user-info__button-close');
     const userMenuTrigger = document.querySelector('.header__username-settings') || document.querySelector('.header__username');
@@ -951,6 +949,23 @@ function initHeader() {
             }
         }
     });
+}
+function initBurgerMenu() {
+    const iconMenu = document.querySelector('.menu-icon');
+    if (!iconMenu) return;
+    const menuBody = document.querySelector('.menu-body');
+    const selectedOption1 = document.getElementById('selected-option-1');
+    const selectedOption2 = document.getElementById('selected-option-2');
+    const selectedOption3 = document.getElementById('selected-option-3');
+    function toggleMenu() {
+        document.body.classList.toggle('_lock');
+        iconMenu.classList.toggle('_active');
+        if (menuBody) menuBody.classList.toggle('_active');
+    }
+    iconMenu.addEventListener('click', toggleMenu);
+    if (selectedOption1) selectedOption1.addEventListener('click', toggleMenu);
+    if (selectedOption2) selectedOption2.addEventListener('click', toggleMenu);
+    if (selectedOption3) selectedOption3.addEventListener('click', toggleMenu);
 }
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ГЕНЕРАЦІЇ СПИСКІВ МОВ
@@ -1104,6 +1119,6 @@ async function loadHeaderUserData(user) {
 },{"./firebase.js":"8uCPj","./auth.js":"aTIl8","firebase/firestore":"3RBs1","url:../img/avatars/raccoon-1.jpeg":"fhGo5","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"fhGo5":[function(require,module,exports,__globalThis) {
 module.exports = module.bundle.resolve("raccoon-1.61f92196.jpeg") + "?" + Date.now();
 
-},{}]},["kp0OK","8WFLb"], "8WFLb", "parcelRequiree231", {}, "./", "/")
+},{}]},["lu94s","8WFLb"], "8WFLb", "parcelRequiree231", {}, "./", "/")
 
 //# sourceMappingURL=languagepage.666d0e7e.js.map
