@@ -494,6 +494,10 @@ button, input, label, form {
   transform: scale(1.03);
 }
 
+.header__user-block {
+  position: relative;
+}
+
 .header__username-avatar {
   border-radius: 50%;
   width: 50px;
