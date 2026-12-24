@@ -450,7 +450,7 @@ button, input, label, form {
   padding: 0 10px;
 }
 
-.menu-body {
+.menu-body, .menu-body__wrapper {
   justify-content: space-between;
   align-items: center;
   width: 100%;
@@ -461,12 +461,11 @@ button, input, label, form {
   display: none;
 }
 
-.header__user-block {
+.header__user-avatar {
   justify-content: center;
   align-items: center;
   gap: 20px;
   display: flex;
-  position: relative;
 }
 
 .header__username {
@@ -649,7 +648,7 @@ button, input, label, form {
   .header-language-popup__list {
     flex-direction: row;
     gap: 20px;
-    padding: 15px;
+    padding: 10px;
   }
 
   .header-language-popup__button {
@@ -700,6 +699,7 @@ button, input, label, form {
     width: 100%;
     height: 70%;
     padding: 20px 0;
+    overflow-y: scroll;
   }
 
   .header-registration-popup__text-group {
@@ -716,6 +716,7 @@ button, input, label, form {
 
   .header-registration-popup__form {
     gap: 20px;
+    margin-bottom: 20px;
   }
 
   .header-registration-popup__submit {
@@ -804,18 +805,17 @@ button, input, label, form {
 
   .menu-body {
     z-index: 10;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     background: #00f;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 80px;
     width: 100%;
-    height: 100%;
-    transition: all .8s ease-in-out;
-    display: flex;
+    height: 100dvh;
+    transition: transform .5s ease-in-out;
+    display: block;
     position: fixed;
     top: 0;
     left: 0;
+    overflow: hidden auto;
     transform: translate(-100%);
   }
 
@@ -823,11 +823,31 @@ button, input, label, form {
     transform: translate(0);
   }
 
+  .menu-body__wrapper {
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+    height: fit-content;
+    padding: 80px 16px 60px;
+    display: flex;
+  }
+
   body._lock {
     overflow: hidden;
   }
 
   .header__user-block {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    display: flex;
+  }
+
+  .header__user-avatar {
     flex-direction: column-reverse;
     gap: 30px;
   }
