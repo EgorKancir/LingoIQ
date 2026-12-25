@@ -4,7 +4,7 @@
 
 import { auth, db } from './firebase.js';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc, arrayUnion } from 'firebase/firestore';
+import { doc, getDoc, setDoc, arrayUnion } from 'firebase/firestore';
 import { initHeader, loadHeaderUserData } from './header.js';
 import { initCalendar } from './calendar.js';
 import { initLanguagePicker } from './i18n.js';
@@ -51,6 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Гарантуємо, що документ користувача існує у Firestore
+        await ensureUserDocument(user);
+
         await loadHeaderUserData(user);
         currentUserLanguages = await loadUserLanguages(user.uid);
         renderUserLanguages(currentUserLanguages);
@@ -62,6 +65,26 @@ document.addEventListener('DOMContentLoaded', () => {
 // ============================================================================
 // 3. ДОПОМІЖНІ ФУНКЦІЇ ТА ЛОГІКА ФОРМ
 // ============================================================================
+
+async function ensureUserDocument(user) {
+    try {
+        const userDocRef = doc(db, 'users', user.uid);
+        const userSnap = await getDoc(userDocRef);
+
+        if (!userSnap.exists()) {
+            await setDoc(userDocRef, {
+                email: user.email || '',
+                displayName: user.displayName || 'Username',
+                photoURL: user.photoURL || '',
+                nativeLang: '',
+                languages: [],
+                createdAt: new Date().toISOString()
+            }, { merge: true });
+        }
+    } catch (error) {
+        console.error('Помилка перевірки/створення профілю:', error);
+    }
+}
 
 function showUserSection() {
     if (editForm) {
@@ -219,9 +242,9 @@ export async function loadUserLanguages(userId) {
 
 export async function saveLanguageToFirestore(userId, langCode) {
     const userDocRef = doc(db, 'users', userId);
-    await updateDoc(userDocRef, {
+    await setDoc(userDocRef, {
         languages: arrayUnion({ code: langCode, addedAt: new Date().toISOString() })
-    });
+    }, { merge: true });
 }
 
 // ============================================================================
